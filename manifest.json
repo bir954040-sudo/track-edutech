@@ -1,0 +1,90 @@
+{
+  "id": "./track-edutech-app",
+  "name": "Track EduTech — Indian Railways P-Way Suite",
+  "short_name": "Track EduTech",
+  "description": "Points & Crossing, LWR, Curve, Bridge, Glued Joint, SEJ Inspection, IRPWM Training (10 Books), LDCE Quiz & Offline Hindi AI Assistant.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#0b2d56",
+  "theme_color": "#0b2d56",
+  "lang": "hi",
+  "dir": "ltr",
+  "categories": [
+    "education",
+    "productivity",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "track-edutech-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "1. P. Xing Inspection",
+      "short_name": "P. Xing",
+      "description": "Points & Crossing Proforma-1 खोलें",
+      "url": "./index.html?tab=form",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "IRPWM Training Books",
+      "short_name": "Training",
+      "description": "10 ऑफ़लाइन IRPWM PDF किताबें पढ़ें",
+      "url": "./index.html?tab=training",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "AI Help (हिंदी)",
+      "short_name": "AI Help",
+      "description": "हिंदी रेलवे AI सहायक से सवाल पूछें",
+      "url": "./index.html?tab=ai",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}
