@@ -1,8 +1,8 @@
 {
   "id": "./track-edutech-app",
-  "name": "Track EduTech — Indian Railways P-Way Suite",
-  "short_name": "Track EduTech",
-  "description": "Points & Crossing, LWR, Curve, Bridge, Glued Joint, SEJ Inspection, IRPWM Training (10 Books), LDCE Quiz & Offline Hindi AI Assistant.",
+  "name": "TMS ADEN/TKD — Indian Railways P-Way Suite",
+  "short_name": "TMS ADEN/TKD",
+  "description": "TMS ADEN/TKD (DLI/NR): Points & Crossing, LWR, Curve, Bridge, Glued Joint, SEJ Inspection, IRPWM Training (10 Books), LDCE Quiz & Offline Hindi AI Assistant.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
