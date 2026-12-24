@@ -124,6 +124,156 @@
       box-shadow: 0 22px 48px rgba(0,0,0,0.42);
     }
 
+  
+    /* --- Dashboard v2: 6-Asset Charts & Master Station Matrix --- */
+    .te-dash-meta-strip {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+      padding: 8px 12px; border-radius: 12px;
+      background: linear-gradient(90deg, #eff6ff 0%, #f0fdf4 50%, #fff7ed 100%);
+      border: 1px solid #cbd5e1; font-size: 11.5px; font-weight: 700; color: #0f172a;
+    }
+    .te-dash-meta-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 9px; border-radius: 999px; background: #ffffff;
+      border: 1px solid #cbd5e1; font-size: 11px; font-weight: 800; color: #0b2d56;
+    }
+    .te-dash-controls {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 10px 12px; border-radius: 12px;
+      background: #f8fafc; border: 1px solid #cbd5e1;
+    }
+    .te-mode-pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .te-mode-btn {
+      padding: 6px 12px; border-radius: 999px; border: 1.5px solid #cbd5e1;
+      background: #ffffff; color: #334155; font-size: 11.5px; font-weight: 800;
+      cursor: pointer; transition: all 0.14s ease; white-space: nowrap;
+    }
+    .te-mode-btn:hover { border-color: #2563eb; color: #1d4ed8; background: #eff6ff; }
+    .te-mode-btn.active {
+      background: linear-gradient(135deg, #0b2d56 0%, #1d4ed8 100%);
+      color: #ffffff; border-color: #0b2d56;
+      box-shadow: 0 3px 10px rgba(29, 78, 216, 0.25);
+    }
+    .te-st-filter-row {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 5px;
+    }
+    .te-st-chip {
+      padding: 4px 9px; border-radius: 999px; border: 1px solid #cbd5e1;
+      background: #ffffff; color: #334155; font-size: 10.5px; font-weight: 800;
+      cursor: pointer; transition: all 0.12s ease;
+    }
+    .te-st-chip:hover { border-color: #0e7490; background: #ecfeff; color: #0e7490; }
+    .te-st-chip.active { background: #f59e0b; border-color: #b45309; color: #0b2d56; }
+    .te-st-jump-btn {
+      padding: 4px 10px; border-radius: 999px; border: none;
+      background: #0f3a6e; color: #ffffff; font-size: 10.5px; font-weight: 800;
+      cursor: pointer;
+    }
+    .te-st-jump-btn:hover { background: #1d4ed8; }
+    .te-dash-charts-grid {
+      display: grid; grid-template-columns: 1fr; gap: 14px;
+    }
+    @media (min-width: 900px) {
+      .te-dash-charts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .te-chart-card {
+      background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1;
+      border-radius: 14px; padding: 13px 15px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      display: flex; flex-direction: column; gap: 8px;
+      min-width: 0;
+    }
+    .te-chart-head {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+    }
+    .te-chart-title {
+      font-size: 13px; font-weight: 900; color: #0b2d56; line-height: 1.25;
+      display: flex; align-items: center; flex-wrap: wrap; gap: 5px;
+    }
+    .te-chart-sub { font-size: 10.5px; color: #64748b; font-weight: 600; margin-top: 2px; }
+    .te-chart-badge {
+      display: inline-block; padding: 1.5px 6px; border-radius: 999px;
+      font-size: 9.5px; font-weight: 800; background: #eff6ff; color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+    .te-chart-badge.km { background: #fffbeb; color: #92400e; border-color: #fde68a; }
+    .te-chart-open {
+      padding: 4px 9px; border-radius: 8px; border: 1px solid #cbd5e1;
+      background: #f8fafc; color: #0b2d56; font-size: 10.5px; font-weight: 800;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+    .te-chart-open:hover { background: #0b2d56; color: #ffffff; border-color: #0b2d56; }
+    .te-chart-svg-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .te-bar-click { cursor: pointer; transition: opacity 0.14s ease; }
+    .te-bar-click:hover { opacity: 0.82; }
+    .te-chart-chips {
+      display: flex; flex-wrap: wrap; gap: 5px;
+      padding-top: 6px; border-top: 1px dashed #e2e8f0;
+    }
+    .te-mini-chip {
+      font-size: 10.2px; font-weight: 700; padding: 2.5px 7px; border-radius: 6px;
+      background: #f1f5f9; color: #334155; border: 1px solid #e2e8f0;
+    }
+    .te-mini-chip strong { color: #0b2d56; }
+    .te-matrix-wrap {
+      width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
+      border: 1px solid #cbd5e1; border-radius: 10px;
+    }
+    .te-matrix-tbl {
+      width: 100%; border-collapse: collapse; font-size: 11.5px; min-width: 780px;
+      background: #ffffff; color: #0f172a;
+    }
+    .te-matrix-tbl th {
+      background: linear-gradient(180deg, #0b2d56 0%, #163f73 100%);
+      color: #ffffff; font-weight: 800; padding: 8px 8px; text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.14); white-space: nowrap; font-size: 10.8px;
+    }
+    .te-matrix-tbl th:first-child {
+      text-align: left; position: sticky; left: 0; z-index: 3; background: #0b2d56;
+    }
+    .te-matrix-tbl td {
+      padding: 7px 8px; text-align: center; border-bottom: 1px solid #e2e8f0;
+      border-right: 1px solid #f1f5f9; font-weight: 700; white-space: nowrap;
+    }
+    .te-matrix-tbl td:first-child {
+      text-align: left; position: sticky; left: 0; z-index: 2;
+      background: #ffffff; font-weight: 800; color: #0b2d56;
+      border-right: 1px solid #cbd5e1;
+    }
+    .te-matrix-row { cursor: pointer; transition: background 0.12s ease; }
+    .te-matrix-row:nth-child(even) td { background: #f8fafc; }
+    .te-matrix-row:nth-child(even) td:first-child { background: #f8fafc; }
+    .te-matrix-row:hover td, .te-matrix-row:hover td:first-child { background: #eff6ff !important; }
+    .te-matrix-row.highlighted td, .te-matrix-row.highlighted td:first-child {
+      background: #fef3c7 !important; color: #78350f !important;
+    }
+    .te-matrix-total-row td {
+      background: #0f3a6e !important; color: #ffffff !important;
+      font-weight: 900; border-bottom: none;
+    }
+    .te-matrix-total-row td:first-child { background: #0b2d56 !important; color: #fde68a !important; }
+    .te-matrix-zero { color: #94a3b8; font-weight: 600; }
+    .te-matrix-note {
+      font-size: 10.8px; color: #475569; background: #fffbeb; border: 1px solid #fde68a;
+      border-radius: 8px; padding: 7px 10px; line-height: 1.45;
+    }
+    .te-br-donut-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px;
+    }
+    .te-br-type-bars {
+      width: 100%; display: grid; grid-template-columns: 1fr; gap: 5px; margin-top: 4px;
+    }
+    @media (min-width: 520px) {
+      .te-br-type-bars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .te-hbar-item { display: flex; flex-direction: column; gap: 2px; font-size: 10.5px; }
+    .te-hbar-lbl { display: flex; justify-content: space-between; font-weight: 700; color: #334155; }
+    .te-hbar-track { height: 7px; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
+    .te-hbar-fill { height: 100%; border-radius: 999px; }
+    .te-dash-note-dim {
+      font-size: 10px; color: #64748b; text-align: right; font-weight: 600;
+    }
+
   </style>
   <style>
     * { box-sizing: border-box; }
@@ -1164,9 +1314,9 @@
         <section class="rounded-2xl te-hero p-4 sm:p-5 shadow-md">
           <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
             <div>
-              <span class="te-ai-badge">EXECUTIVE P-WAY DASHBOARD • DLI / NR</span>
+              <span class="te-ai-badge">EXECUTIVE P-WAY DASHBOARD • DLI / NR • MTJ–OKA</span>
               <h2 class="text-lg sm:text-xl font-extrabold mt-1">Track EduTech — निरीक्षण एवं एसेट डैशबोर्ड</h2>
-              <p class="text-xs" style="color:#dbeafe;">सभी 6 प्रोफ़ॉर्मा, पेंडिंग लाल दोष (Defects), 30-दिन रिमाइंडर व लाइव एसेट चार्ट एक नज़र में</p>
+              <p class="text-xs" style="color:#dbeafe;">सभी 6 एसेट्स (P. Xing, LWR, Curve, Bridge, Glued Joint, SEJ) के स्टेशन-वार, लाइन-वार व प्रकार-वार चार्ट + मास्टर मैट्रिक्स</p>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:6px;">
               <button type="button" data-dash-go="quiz" style="padding:7px 12px;border-radius:9px;background:#f59e0b;color:#0b2d56;font-size:12px;font-weight:800;border:none;cursor:pointer;">🏆 LDCE क्विज़</button>
@@ -1176,17 +1326,33 @@
         </section>
 
         <div id="dash-kpi-grid" class="te-kpi-grid"></div>
+        <div id="dash-meta-strip" class="te-dash-meta-strip"></div>
 
-        <div class="te-dash-2col">
-          <section class="te-card-white space-y-2">
-            <h3 class="text-sm font-extrabold" style="color:#0b2d56;">📊 स्टेशन-वार Points &amp; Crossing वितरण (573)</h3>
-            <div id="dash-st-chart" style="width:100%;overflow-x:auto;"></div>
-          </section>
-          <section class="te-card-white space-y-2">
-            <h3 class="text-sm font-extrabold" style="color:#0b2d56;">🌉 Bridge श्रेणी विभाजन (162)</h3>
-            <div id="dash-br-chart" style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;justify-content:center;"></div>
-          </section>
-        </div>
+        <section class="te-dash-controls">
+          <div class="te-mode-pills" id="dash-mode-bar">
+            <span style="font-size:11px;font-weight:800;color:#475569;margin-right:2px;">चार्ट दृश्य:</span>
+            <button type="button" class="te-mode-btn active" data-dash-mode="station">📍 स्टेशन-वार (Station / KM Zone)</button>
+            <button type="button" class="te-mode-btn" data-dash-mode="line">🛤 लाइन-वार (Line-wise)</button>
+            <button type="button" class="te-mode-btn" data-dash-mode="type">⚙ प्रकार / श्रेणी-वार (Type / Category)</button>
+          </div>
+          <div class="te-st-filter-row" id="dash-st-filter-bar"></div>
+        </section>
+
+        <div id="dash-charts-grid" class="te-dash-charts-grid"></div>
+
+        <section class="te-card-white space-y-2">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+            <div>
+              <h3 class="text-sm font-extrabold" style="color:#0b2d56;">📋 मास्टर स्टेशन-वार सारांश मैट्रिक्स (MTJ–OKA कॉरिडोर — सभी 6 एसेट्स)</h3>
+              <p style="font-size:11px;color:#64748b;">किसी भी स्टेशन पंक्ति पर क्लिक करें → सीधे <strong>1. P. Xing</strong> में वह स्टेशन खुल जाएगा।</p>
+            </div>
+            <span id="dash-matrix-total-badge" class="te-dash-meta-pill">कुल एसेट: —</span>
+          </div>
+          <div id="dash-matrix-wrap" class="te-matrix-wrap"></div>
+          <div class="te-matrix-note">
+            <strong>* नोट (KM Zone Mapping):</strong> Excel रजिस्टर में <strong>1. P. Xing</strong> (573), <strong>Cross Over</strong> (49) और <strong>Diamond</strong> (8) का स्टेशन नाम सीधे दिया है। <strong>2. LWR</strong>, <strong>3. Curve</strong>, अधिकांश <strong>4. Bridge</strong> / <strong>5. Glued Joint</strong> और <strong>6. SEJ</strong> में जहाँ Station कॉलम खाली था, वहाँ उनके <strong>KM लोकेशन</strong> (और Glued Joint में Crossover कोड) के आधार पर नज़दीकी स्टेशन ज़ोन दिखाया गया है।
+          </div>
+        </section>
 
         <div class="te-dash-2col">
           <section class="te-card-white space-y-2">
@@ -9165,62 +9331,554 @@
       return new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]));
     }
 
+    // ---------- DASHBOARD v2: ALL 6 ASSETS (STATION / LINE / TYPE + MATRIX) ----------
+    const DASH_STATIONS_ORDER = ["PWL", "AST", "PYLA", "BVH", "FDN", "FDB", "TKDC", "TKD"];
+    const DASH_KM_LABELS = {
+      PWL:  "1479–1486",
+      AST:  "1486–1494",
+      PYLA: "1494–1498",
+      BVH:  "1498–1503",
+      FDN:  "1503–1507",
+      FDB:  "1507–1512",
+      TKDC: "1512–1516",
+      TKD:  "1516–1522+"
+    };
+    const DASH_PALETTE = ["#0f3a6e","#0e7490","#1d4ed8","#047857","#5b21b6","#9a3412","#b45309","#334155","#be123c"];
+    let dashChartMode = "station";
+    let dashHighlightSt = "ALL";
+
+    function dashParseKmNum(v) {
+      if (v === null || v === undefined) return NaN;
+      const s = String(v).trim().replace(/,/g, "");
+      let m = s.match(/(\d{4})\s*\/\s*(\d+(?:\.\d+)?)/);
+      if (m) {
+        const k = parseFloat(m[1]), mt = parseFloat(m[2]);
+        return k + (mt >= 1 ? mt / 1000 : mt);
+      }
+      m = s.match(/(\d{4}(?:\.\d+)?)/);
+      return m ? parseFloat(m[1]) : NaN;
+    }
+
+    function dashMapStationZone(obj) {
+      if (!obj) return "Yard/Other";
+      const ex = String(obj.st || "").trim().toUpperCase();
+      if (DASH_STATIONS_ORDER.includes(ex)) return ex;
+      if (ex && ex !== "N/A" && ex !== "-") {
+        for (const s of DASH_STATIONS_ORDER) {
+          if (ex === s || ex.startsWith(s + " ") || ex.startsWith(s + "-") || ex.startsWith(s + "/")) return s;
+        }
+      }
+      const xo = String(obj.xo || "").trim().toUpperCase();
+      if (xo) {
+        for (const s of DASH_STATIONS_ORDER) {
+          if (xo === s || xo.startsWith(s + "-") || xo.startsWith(s + " ") || xo.startsWith(s + "/")) return s;
+        }
+      }
+      const km = dashParseKmNum(obj.km || obj.from || obj.kmFrom || obj.to);
+      if (km > 1000 && km < 1600) {
+        if (km < 1486.27) return "PWL";
+        if (km < 1494.20) return "AST";
+        if (km < 1498.20) return "PYLA";
+        if (km < 1503.38) return "BVH";
+        if (km < 1507.40) return "FDN";
+        if (km < 1512.53) return "FDB";
+        if (km < 1516.65) return "TKDC";
+        return "TKD";
+      }
+      return "Yard/Other";
+    }
+
+    function dashCountMap(arr, keyFn) {
+      const m = {};
+      (arr || []).forEach(x => {
+        const k = String(keyFn(x) || "N/A").trim() || "N/A";
+        m[k] = (m[k] || 0) + 1;
+      });
+      return m;
+    }
+
+    function dashNormPxingLine(ln) {
+      const s = String(ln || "").toUpperCase();
+      if (s === "UP") return "UP";
+      if (s === "DN") return "DN";
+      if (s.includes("IIIRD") || s.includes("3RD")) return "IIIrd";
+      if (s.includes("IVTH") || s.includes("4TH")) return "IVth";
+      if (s.includes("LOOP")) return "Loop";
+      if (s.includes("SIDING")) return "Siding";
+      if (s.includes("PIT")) return "Pit";
+      return "Yard";
+    }
+
+    function dashNormGjLine(ln) {
+      const s = String(ln || "").trim();
+      const u = s.toUpperCase();
+      if (!s) return "XO";
+      if (u === "UP") return "UP";
+      if (u === "DN") return "DN";
+      if (u.includes("IIIRD")) return "IIIrd";
+      if (u.includes("IVTH")) return "IVth";
+      if (u.includes("BPCL")) return "BPCL";
+      if (u.includes("SIDING") || u.includes("LOOP") || u.includes("LINE") || u.includes("PKT")) return "Loop/Sid";
+      return s;
+    }
+
+    function openStationInPxing(st) {
+      if (!st || st === "Yard/Other") { switchTab("form"); return; }
+      if (state && state.form) {
+        state.form.selectedStation = st;
+        state.form.selectedPointNo = "";
+        if (typeof saveState === "function") saveState();
+      }
+      const sel = document.getElementById("sel-station");
+      if (sel) {
+        if (typeof renderSelectors === "function") renderSelectors();
+        sel.value = st;
+      }
+      switchTab("form");
+      if (typeof renderSelectors === "function") renderSelectors();
+      if (typeof showToast === "function") showToast(`📍 ${st} — 1. P. Xing में खुला`);
+    }
+
+    function buildDashSvgBarChart(entries, accentColor, opts = {}) {
+      const clean = (entries || []).filter(e => e[1] > 0 || opts.keepZero);
+      if (!clean.length) return `<div style="padding:18px;text-align:center;color:#94a3b8;font-size:11.5px;font-weight:700;">कोई डेटा नहीं</div>`;
+      const maxV = Math.max(...clean.map(e => e[1]), 1);
+      const count = clean.length;
+      const bw = count <= 5 ? 48 : (count <= 7 ? 40 : 36);
+      const gap = count <= 5 ? 28 : (count <= 7 ? 20 : 18);
+      const padL = 16, padR = 16, padT = 22, padB = 34, ch = 154;
+      const svgW = Math.max(420, padL + padR + count * bw + Math.max(0, count - 1) * gap);
+      const plotW = svgW - padL - padR;
+      const totalBarsW = count * bw + Math.max(0, count - 1) * gap;
+      const startX = padL + (plotW - totalBarsW) / 2;
+
+      const gridLines = [0.5, 1].map(f => {
+        const gy = (ch - padB - f * (ch - padT - padB)).toFixed(1);
+        return `<line x1="8" y1="${gy}" x2="${svgW - 8}" y2="${gy}" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>`;
+      }).join("");
+
+      const bars = clean.map(([lbl, val], i) => {
+        const x = startX + i * (bw + gap);
+        const h = val > 0 ? Math.max(4, (val / maxV) * (ch - padT - padB)) : 2;
+        const y = ch - padB - h;
+        const isHi = opts.highlightKey && opts.highlightKey !== "ALL" && opts.highlightKey === lbl;
+        const isDim = opts.highlightKey && opts.highlightKey !== "ALL" && opts.highlightKey !== lbl;
+        const fill = val === 0 ? "#cbd5e1" : (isHi ? "#f59e0b" : (opts.multiColor ? DASH_PALETTE[i % DASH_PALETTE.length] : (accentColor || DASH_PALETTE[i % DASH_PALETTE.length])));
+        const op = isDim ? "0.35" : "1";
+        const clickAttr = opts.onClickStation ? ` data-dash-st="${escHtml(lbl)}" class="te-bar-click"` : "";
+        const shortLbl = String(lbl).length > 10 ? String(lbl).slice(0, 9) + "…" : String(lbl);
+        const strokeAttr = isHi ? ` stroke="#b45309" stroke-width="2"` : "";
+        const valColor = val === 0 ? "#94a3b8" : (isHi ? "#92400e" : "#0f172a");
+        return `<g${clickAttr} opacity="${op}">
+          <title>${escHtml(lbl)}: ${val}</title>
+          <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw}" height="${h.toFixed(1)}" rx="5" fill="${fill}"${strokeAttr}/>
+          <text x="${(x + bw / 2).toFixed(1)}" y="${(y - 4).toFixed(1)}" text-anchor="middle" font-size="10.2" font-weight="800" fill="${valColor}">${val}</text>
+          <text x="${(x + bw / 2).toFixed(1)}" y="${ch - 16}" text-anchor="middle" font-size="9.4" font-weight="800" fill="${isHi ? "#92400e" : "#334155"}">${escHtml(shortLbl)}</text>
+          ${opts.showKm && DASH_KM_LABELS[lbl] ? `<text x="${(x + bw / 2).toFixed(1)}" y="${ch - 5}" text-anchor="middle" font-size="7.2" font-weight="600" fill="#94a3b8">${DASH_KM_LABELS[lbl].split("–")[0]}</text>` : ""}
+        </g>`;
+      }).join("");
+
+      return `<svg viewBox="0 0 ${svgW} ${ch}" width="100%" style="max-height:175px;display:block;" role="img" aria-label="${escHtml(opts.aria || "Asset Chart")}">
+        ${gridLines}
+        <line x1="8" y1="${ch - padB}" x2="${svgW - 8}" y2="${ch - padB}" stroke="#94a3b8" stroke-width="1"/>
+        ${bars}
+      </svg>`;
+    }
+
+    function buildDashBridgeDonutHtml() {
+      const maj = BRIDGE_DB.filter(b => b.cat === "Major").length;
+      const min = BRIDGE_DB.filter(b => b.cat === "Minor").length;
+      const rob = BRIDGE_DB.filter(b => b.usage === "ROB").length;
+      const fob = BRIDGE_DB.filter(b => b.usage === "FOB").length;
+      const rub = BRIDGE_DB.filter(b => b.usage === "RUB").length;
+      const segs = [
+        { l: "Minor", v: min, c: "#0e7490" },
+        { l: "Major", v: maj, c: "#dc2626" },
+        { l: "ROB",   v: rob, c: "#f59e0b" },
+        { l: "FOB",   v: fob, c: "#6366f1" },
+        { l: "RUB",   v: rub, c: "#16a34a" }
+      ].filter(s => s.v > 0);
+      const tot = segs.reduce((a, s) => a + s.v, 0) || 1;
+      const R = 48, C = 2 * Math.PI * R; let off = 0;
+      const arcs = segs.map(s => {
+        const len = (s.v / tot) * C;
+        const el = `<circle cx="64" cy="64" r="${R}" fill="none" stroke="${s.c}" stroke-width="18" stroke-dasharray="${len.toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 64 64)"/>`;
+        off += len; return el;
+      }).join("");
+      const legend = segs.map(s => `<div style="display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;"><span style="width:9px;height:9px;border-radius:3px;background:${s.c};display:inline-block;"></span>${s.l}: <strong>${s.v}</strong></div>`).join("");
+
+      const tpMap = dashCountMap(BRIDGE_DB, b => b.tp || "N/A");
+      const tpEntries = Object.entries(tpMap).sort((a, b) => b[1] - a[1]);
+      const maxTp = Math.max(...tpEntries.map(e => e[1]), 1);
+      const typeBars = tpEntries.map(([k, v], i) => {
+        const pct = Math.max(3, (v / maxTp) * 100).toFixed(1);
+        const col = DASH_PALETTE[i % DASH_PALETTE.length];
+        return `<div class="te-hbar-item">
+          <div class="te-hbar-lbl"><span>${escHtml(k)}</span><span>${v}</span></div>
+          <div class="te-hbar-track"><div class="te-hbar-fill" style="width:${pct}%;background:${col};"></div></div>
+        </div>`;
+      }).join("");
+
+      return `<div class="te-br-donut-row">
+        <svg width="128" height="128" viewBox="0 0 128 128">${arcs}
+          <text x="64" y="61" text-anchor="middle" font-size="18" font-weight="900" fill="#0b2d56">${BRIDGE_DB.length}</text>
+          <text x="64" y="76" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748b">Bridges</text>
+        </svg>
+        <div style="display:flex;flex-direction:column;gap:4px;">${legend}</div>
+      </div>
+      <div class="te-br-type-bars">${typeBars}</div>`;
+    }
+
     function renderDashboard() {
       const kpi = document.getElementById("dash-kpi-grid"); if (!kpi) return;
+      const pts = ASSET_DB.points || [];
+      const cos = ASSET_DB.crossovers || [];
+      const dms = ASSET_DB.diamonds || [];
+      const lwrs = LC_DB.lwrs || [];
+      const curves = LC_DB.curves || [];
+      const bridges = BRIDGE_DB || [];
+      const gjs = GJ_DB || [];
+      const sejs = SEJ_DB || [];
+      const grandTotal = pts.length + lwrs.length + curves.length + bridges.length + gjs.length + sejs.length;
+
       const cards = [
-        { tab: "form",   n: ASSET_DB.summary.totalPoints, l: "1. P. Xing", c: "#0f3a6e", bg: "#eff6ff" },
-        { tab: "lwr",    n: LC_DB.lwrs.length,            l: "2. LWR",     c: "#0e7490", bg: "#ecfeff" },
-        { tab: "curve",  n: LC_DB.curves.length,          l: "3. Curve",   c: "#5b21b6", bg: "#f5f3ff" },
-        { tab: "bridge", n: BRIDGE_DB.length,             l: "4. Bridge",  c: "#9a3412", bg: "#fff7ed" },
-        { tab: "gj",     n: GJ_DB.length,                 l: "5. Glued Joint", c: "#065f46", bg: "#ecfdf5" },
-        { tab: "sej",    n: SEJ_DB.length,                l: "6. SEJ",     c: "#1d4ed8", bg: "#eff6ff" },
+        { tab: "form",   n: pts.length,     l: "1. P. Xing",     c: "#0f3a6e", bg: "#eff6ff" },
+        { tab: "lwr",    n: lwrs.length,    l: "2. LWR",         c: "#0e7490", bg: "#ecfeff" },
+        { tab: "curve",  n: curves.length,  l: "3. Curve",       c: "#5b21b6", bg: "#f5f3ff" },
+        { tab: "bridge", n: bridges.length, l: "4. Bridge",      c: "#9a3412", bg: "#fff7ed" },
+        { tab: "gj",     n: gjs.length,     l: "5. Glued Joint", c: "#065f46", bg: "#ecfdf5" },
+        { tab: "sej",    n: sejs.length,    l: "6. SEJ",         c: "#1d4ed8", bg: "#eff6ff" },
       ];
       kpi.innerHTML = cards.map(x => `<div class="te-kpi-card" data-dash-go="${x.tab}" style="border-top:4px solid ${x.c};background:${x.bg};"><div class="te-kpi-num" style="color:${x.c};">${x.n}</div><div class="te-kpi-lbl">${x.l}</div></div>`).join("");
+
+      const meta = document.getElementById("dash-meta-strip");
+      if (meta) {
+        meta.innerHTML = `
+          <span class="te-dash-meta-pill" style="background:#0b2d56;color:#fde68a;border-color:#0b2d56;">कुल रजिस्टर एसेट: ${grandTotal}</span>
+          <span class="te-dash-meta-pill">🔀 Cross Over: ${cos.length}</span>
+          <span class="te-dash-meta-pill">💎 Diamond: ${dms.length}</span>
+          <span class="te-dash-meta-pill">🚉 स्टेशन: ${DASH_STATIONS_ORDER.length} (PWL→TKD)</span>
+          <span class="te-dash-meta-pill">📋 Saved Reports: ${state.savedReports.length}</span>
+        `;
+      }
+
+      // Wire mode buttons
+      document.querySelectorAll("[data-dash-mode]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.dashMode === dashChartMode);
+        btn.onclick = () => { dashChartMode = btn.dataset.dashMode; renderDashboard(); };
+      });
+
+      // Station highlight filter chips
+      const stBar = document.getElementById("dash-st-filter-bar");
+      if (stBar) {
+        const chips = ["ALL", ...DASH_STATIONS_ORDER].map(s => {
+          const act = dashHighlightSt === s ? " active" : "";
+          const label = s === "ALL" ? "सभी स्टेशन" : s;
+          return `<button type="button" class="te-st-chip${act}" data-dash-hi="${s}">${label}</button>`;
+        }).join("");
+        const jumpBtn = dashHighlightSt !== "ALL"
+          ? `<button type="button" class="te-st-jump-btn" id="dash-hi-jump">📍 ${dashHighlightSt} → P. Xing खोलें</button>`
+          : "";
+        stBar.innerHTML = `<span style="font-size:10.5px;font-weight:800;color:#475569;">फ़िल्टर:</span>${chips}${jumpBtn}`;
+        stBar.querySelectorAll("[data-dash-hi]").forEach(b => {
+          b.onclick = () => { dashHighlightSt = b.dataset.dashHi; renderDashboard(); };
+        });
+        const jb = document.getElementById("dash-hi-jump");
+        if (jb) jb.onclick = () => openStationInPxing(dashHighlightSt);
+      }
+
+      // Compute station-wise maps for all assets
+      const pxSt = dashCountMap(pts, dashMapStationZone);
+      const coSt = dashCountMap(cos, dashMapStationZone);
+      const dmSt = dashCountMap(dms, dashMapStationZone);
+      const lwrSt = dashCountMap(lwrs, dashMapStationZone);
+      const curSt = dashCountMap(curves, dashMapStationZone);
+      const brSt = dashCountMap(bridges, dashMapStationZone);
+      const gjSt = dashCountMap(gjs, dashMapStationZone);
+      const sejSt = dashCountMap(sejs, dashMapStationZone);
+
+      const hasYardOther = [pxSt, coSt, dmSt, lwrSt, curSt, brSt, gjSt, sejSt].some(m => (m["Yard/Other"] || 0) > 0);
+      const stOrder = hasYardOther ? [...DASH_STATIONS_ORDER, "Yard/Other"] : DASH_STATIONS_ORDER;
+      const toStEntries = (map) => stOrder.map(s => [s, map[s] || 0]);
+
+      // Helper for sorted entries
+      const sortEntries = (m) => Object.entries(m).sort((a, b) => b[1] - a[1]);
+
+      // Build chips data for all 6 assets
+      const px12 = pts.filter(p => String(p.an).includes("1 in 12")).length;
+      const px85 = pts.filter(p => String(p.an).includes("8.5")).length;
+      const pxMain = pts.filter(p => String(p.lt).includes("Main")).length;
+      const pxLoop = pts.filter(p => String(p.lt).includes("Loop")).length;
+      const pxNonP = pts.filter(p => String(p.lt).includes("Non")).length;
+
+      const lwr60 = lwrs.filter(x => String(x.rs).includes("60")).length;
+      const lwr52 = lwrs.filter(x => String(x.rs).includes("52")).length;
+      const lwrAnchY = lwrs.filter(x => String(x.anch).toLowerCase() === "yes").length;
+      const lwrAnchN = lwrs.length - lwrAnchY;
+
+      const curComp = curves.filter(x => String(x.tp).toUpperCase().includes("COMP")).length;
+      const curSimp = curves.length - curComp;
+
+      const brMaj = bridges.filter(b => b.cat === "Major").length;
+      const brMin = bridges.filter(b => b.cat === "Minor").length;
+      const brROB = bridges.filter(b => b.usage === "ROB").length;
+      const brFOB = bridges.filter(b => b.usage === "FOB").length;
+      const brRUB = bridges.filter(b => b.usage === "RUB").length;
+      const br1L = bridges.filter(b => String(b.lines) === "1").length;
+      const brML = bridges.filter(b => parseInt(b.lines, 10) >= 2).length;
+
+      const gjStd = gjs.filter(x => String(x.tp).toLowerCase().includes("glued")).length;
+      const gjIns = gjs.length - gjStd;
+      const gjWs = gjs.filter(x => String(x.mfg).toLowerCase().includes("work")).length;
+      const gjIs = gjs.filter(x => String(x.mfg).toLowerCase().includes("situ")).length;
+      const gj60 = gjs.filter(x => String(x.rs).includes("60")).length;
+      const gj52 = gjs.filter(x => String(x.rs).includes("52")).length;
+
+      const sej6902 = sejs.filter(x => String(x.drg).includes("6902")).length;
+      const sej6922 = sejs.filter(x => String(x.drg).includes("6922")).length;
+      const sejMod = sejs.filter(x => String(x.drg).toLowerCase().includes("mod")).length;
+      const sej5s = sejs.filter(x => String(x.sl).includes("5")).length;
+      const sej6s = sejs.filter(x => String(x.sl).includes("6")).length;
+      const sejR260 = sejs.filter(x => String(x.gr).includes("260")).length;
+
+      // Render 6 Asset Chart Cards
+      const grid = document.getElementById("dash-charts-grid");
+      if (grid) {
+        const modeTitle = dashChartMode === "station" ? "स्टेशन-वार" : (dashChartMode === "line" ? "लाइन-वार" : "प्रकार / श्रेणी-वार");
+        const normMainLine = (ln) => {
+          const s = String(ln || "").trim();
+          if (s === "IIIrd Line") return "IIIrd";
+          if (s === "IVth Line") return "IVth";
+          return s || "N/A";
+        };
+        const defs = [
+          {
+            icon: "🔀", tab: "form", title: `1. P. Xing (${pts.length})`,
+            badge: dashChartMode === "station" ? "Direct Excel Station" : modeTitle, km: false,
+            sub: dashChartMode === "station" ? "बार पर क्लिक करें → 1. P. Xing में स्टेशन खुलेगा" : (dashChartMode === "line" ? "मुख्य लाइन, लूप, यार्ड एवं साइडिंग वितरण" : "क्रॉसिंग एंगल (1 in 8.5, 1 in 12, 1 in 20)"),
+            accent: "#0f3a6e",
+            body: () => {
+              if (dashChartMode === "station") {
+                return buildDashSvgBarChart(toStEntries(pxSt), "#0f3a6e", { multiColor: true, highlightKey: dashHighlightSt, onClickStation: true, showKm: true, keepZero: true, aria: "Station-wise Points and Crossing" });
+              }
+              if (dashChartMode === "line") {
+                return buildDashSvgBarChart(sortEntries(dashCountMap(pts, p => dashNormPxingLine(p.ln))), "#0f3a6e", { multiColor: true, aria: "Line-wise Points and Crossing" });
+              }
+              return buildDashSvgBarChart(sortEntries(dashCountMap(pts, p => p.an || "N/A")), "#0f3a6e", { multiColor: true, aria: "Angle-wise Points and Crossing" });
+            },
+            chips: `Main: <strong>${pxMain}</strong>|Loop: <strong>${pxLoop}</strong>|Non-Pass: <strong>${pxNonP}</strong>|1 in 12: <strong>${px12}</strong>|1 in 8.5: <strong>${px85}</strong>|CO: <strong>${cos.length}</strong>|Diamond: <strong>${dms.length}</strong>`
+          },
+          {
+            icon: "📏", tab: "lwr", title: `2. LWR (${lwrs.length})`,
+            badge: dashChartMode === "station" ? "KM Zone*" : modeTitle, km: dashChartMode === "station",
+            sub: dashChartMode === "station" ? "KM लोकेशन के अनुसार स्टेशन ज़ोन वितरण" : (dashChartMode === "line" ? "UP / DN / IIIrd / IVth लाइन वितरण" : "वेल्डिंग प्रकार एवं रेल सेक्शन वितरण"),
+            accent: "#0e7490",
+            body: () => {
+              if (dashChartMode === "station") {
+                return buildDashSvgBarChart(toStEntries(lwrSt), "#0e7490", { highlightKey: dashHighlightSt, onClickStation: true, showKm: true, keepZero: true, aria: "Station-wise LWR" });
+              }
+              if (dashChartMode === "line") {
+                return buildDashSvgBarChart(sortEntries(dashCountMap(lwrs, x => normMainLine(x.ln))), "#0e7490", { multiColor: true, aria: "Line-wise LWR" });
+              }
+              return buildDashSvgBarChart(sortEntries(dashCountMap(lwrs, x => {
+                const w = String(x.weld || "");
+                if (w.includes("Thermit Weld+Electric")) return "Mixed";
+                if (w.includes("Flash Butt")) return "FB+AT";
+                if (w.includes("Thermit")) return "Thermit";
+                return w || "N/A";
+              })), "#0e7490", { multiColor: true, aria: "Weld-wise LWR" });
+            },
+            chips: `60 Kg: <strong>${lwr60}</strong>|52 Kg: <strong>${lwr52}</strong>|PSC: <strong>${lwrs.length}</strong>|Anchored: <strong>${lwrAnchY}</strong>|Non-Anch: <strong>${lwrAnchN}</strong>`
+          },
+          {
+            icon: "🌀", tab: "curve", title: `3. Curve (${curves.length})`,
+            badge: dashChartMode === "station" ? "KM Zone*" : modeTitle, km: dashChartMode === "station",
+            sub: dashChartMode === "station" ? "KM लोकेशन के अनुसार कर्व ज़ोन वितरण" : (dashChartMode === "line" ? "UP / DN / IIIrd / IVth लाइन कर्व संख्या" : "डिग्री बैंड (<0.5°, 0.5°–1°, 1°–2°, >2°)"),
+            accent: "#5b21b6",
+            body: () => {
+              if (dashChartMode === "station") {
+                return buildDashSvgBarChart(toStEntries(curSt), "#5b21b6", { highlightKey: dashHighlightSt, onClickStation: true, showKm: true, keepZero: true, aria: "Station-wise Curve" });
+              }
+              if (dashChartMode === "line") {
+                return buildDashSvgBarChart(sortEntries(dashCountMap(curves, x => normMainLine(x.ln))), "#5b21b6", { multiColor: true, aria: "Line-wise Curve" });
+              }
+              const degBands = { "<0.5°": 0, "0.5°–1°": 0, "1°–2°": 0, ">2°": 0 };
+              curves.forEach(c => {
+                const d = parseFloat(c.deg);
+                if (isNaN(d)) return;
+                if (d < 0.5) degBands["<0.5°"]++;
+                else if (d < 1.0) degBands["0.5°–1°"]++;
+                else if (d <= 2.0) degBands["1°–2°"]++;
+                else degBands[">2°"]++;
+              });
+              return buildDashSvgBarChart(Object.entries(degBands), "#5b21b6", { multiColor: true, aria: "Degree-wise Curve" });
+            },
+            chips: `COMPOUND: <strong>${curComp}</strong>|SIMPLE: <strong>${curSimp}</strong>|Max Deg: <strong>${curves.reduce((m, c) => Math.max(m, parseFloat(c.deg) || 0), 0).toFixed(2)}°</strong>`
+          },
+          {
+            icon: "🌉", tab: "bridge", title: `4. Bridge (${bridges.length})`,
+            badge: dashChartMode === "station" ? "KM Zone*" : (dashChartMode === "line" ? "Usage / Track" : "Donut + Type"), km: dashChartMode === "station",
+            sub: dashChartMode === "station" ? "KM लोकेशन के अनुसार ब्रिज ज़ोन वितरण" : (dashChartMode === "line" ? "उपयोग व ट्रैक संख्या (Single vs Multi-line)" : "Minor / Major / ROB / FOB / RUB + संरचना प्रकार"),
+            accent: "#9a3412",
+            body: () => {
+              if (dashChartMode === "station") {
+                return buildDashSvgBarChart(toStEntries(brSt), "#9a3412", { highlightKey: dashHighlightSt, onClickStation: true, showKm: true, keepZero: true, aria: "Station-wise Bridge" });
+              }
+              if (dashChartMode === "line") {
+                return buildDashSvgBarChart(sortEntries(dashCountMap(bridges, b => b.usage === "Rail Bridge" ? "Rail Br." : (b.usage || "N/A"))), "#9a3412", { multiColor: true, aria: "Usage-wise Bridge" });
+              }
+              return buildDashBridgeDonutHtml();
+            },
+            chips: `Minor: <strong>${brMin}</strong>|Major: <strong>${brMaj}</strong>|ROB: <strong>${brROB}</strong>|FOB: <strong>${brFOB}</strong>|RUB: <strong>${brRUB}</strong>|1-Line: <strong>${br1L}</strong>|Multi: <strong>${brML}</strong>`
+          },
+          {
+            icon: "⚡", tab: "gj", title: `5. Glued Joint (${gjs.length})`,
+            badge: dashChartMode === "station" ? "KM / XO Zone*" : modeTitle, km: dashChartMode === "station",
+            sub: dashChartMode === "station" ? "Station / XO कोड / KM से शत-प्रतिशत मैप्ड" : (dashChartMode === "line" ? "UP / DN / IIIrd / IVth / Siding / XO वितरण" : "Joint प्रकार एवं निर्माण स्रोत (Workshop vs In-Situ)"),
+            accent: "#065f46",
+            body: () => {
+              if (dashChartMode === "station") {
+                return buildDashSvgBarChart(toStEntries(gjSt), "#065f46", { highlightKey: dashHighlightSt, onClickStation: true, showKm: true, keepZero: true, aria: "Station-wise Glued Joint" });
+              }
+              if (dashChartMode === "line") {
+                return buildDashSvgBarChart(sortEntries(dashCountMap(gjs, x => dashNormGjLine(x.ln))), "#065f46", { multiColor: true, aria: "Line-wise Glued Joint" });
+              }
+              return buildDashSvgBarChart([
+                ["Glued", gjStd],
+                ["RDSO", gjIns],
+                ["Workshop", gjWs],
+                ["In-Situ", gjIs]
+              ], "#065f46", { multiColor: true, aria: "Type and Mfg Glued Joint" });
+            },
+            chips: `Glued: <strong>${gjStd}</strong>|RDSO: <strong>${gjIns}</strong>|Workshop: <strong>${gjWs}</strong>|In-Situ: <strong>${gjIs}</strong>|60 Kg: <strong>${gj60}</strong>|52 Kg: <strong>${gj52}</strong>`
+          },
+          {
+            icon: "🔗", tab: "sej", title: `6. SEJ (${sejs.length})`,
+            badge: dashChartMode === "station" ? "KM Zone*" : modeTitle, km: dashChartMode === "station",
+            sub: dashChartMode === "station" ? "KM लोकेशन के अनुसार SEJ ज़ोन वितरण" : (dashChartMode === "line" ? "UP / DN / IIIrd / IVth लाइन SEJ संख्या" : "ड्राइंग प्रकार (6902-60kg, 6922-60kg, Modified)"),
+            accent: "#1d4ed8",
+            body: () => {
+              if (dashChartMode === "station") {
+                return buildDashSvgBarChart(toStEntries(sejSt), "#1d4ed8", { highlightKey: dashHighlightSt, onClickStation: true, showKm: true, keepZero: true, aria: "Station-wise SEJ" });
+              }
+              if (dashChartMode === "line") {
+                return buildDashSvgBarChart(sortEntries(dashCountMap(sejs, x => normMainLine(x.ln))), "#1d4ed8", { multiColor: true, aria: "Line-wise SEJ" });
+              }
+              return buildDashSvgBarChart(sortEntries(dashCountMap(sejs, x => {
+                const dr = String(x.drg || "N/A");
+                if (dr.includes("6902")) return "6902-60";
+                if (dr.includes("6922")) return "6922-60";
+                if (dr.toLowerCase().includes("mod")) return "Modified";
+                return dr;
+              })), "#1d4ed8", { multiColor: true, aria: "Drawing-wise SEJ" });
+            },
+            chips: `60 Kg: <strong>${sejs.length}</strong>|6902: <strong>${sej6902}</strong>|6922: <strong>${sej6922}</strong>|Mod: <strong>${sejMod}</strong>|5-Slp: <strong>${sej5s}</strong>|6-Slp: <strong>${sej6s}</strong>|R260: <strong>${sejR260}</strong>`
+          }
+        ];
+
+        grid.innerHTML = defs.map(d => {
+          const chipsHtml = d.chips.split("|").map(c => `<span class="te-mini-chip">${c}</span>`).join("");
+          return `<section class="te-chart-card" style="border-top:3.5px solid ${d.accent};">
+            <div class="te-chart-head">
+              <div>
+                <div class="te-chart-title">${d.icon} ${d.title} <span class="te-chart-badge${d.km ? " km" : ""}">${d.badge}</span></div>
+                <div class="te-chart-sub">${d.sub}</div>
+              </div>
+              <button type="button" class="te-chart-open" data-dash-go="${d.tab}">खोलें →</button>
+            </div>
+            <div class="te-chart-svg-wrap">${d.body()}</div>
+            <div class="te-chart-chips">${chipsHtml}</div>
+          </section>`;
+        }).join("");
+
+        // Clickable bars in station-wise mode -> jump to P. Xing with that station selected
+        grid.querySelectorAll("[data-dash-st]").forEach(el => {
+          el.onclick = () => openStationInPxing(el.dataset.dashSt);
+        });
+      }
+
+      // Wire all [data-dash-go] buttons across hero, KPIs, and chart cards
       document.querySelectorAll("[data-dash-go]").forEach(el => {
         el.onclick = () => switchTab(el.dataset.dashGo);
       });
 
-      // SVG Bar Chart: Station-wise P&C
-      const stEl = document.getElementById("dash-st-chart");
-      if (stEl) {
-        const entries = Object.entries(ASSET_DB.summary.byStation || {}).sort((a, b) => b[1] - a[1]);
-        const maxV = Math.max(...entries.map(e => e[1]), 1);
-        const bw = 42, gap = 16, ch = 150, padL = 28, padB = 26, padT = 18;
-        const svgW = Math.max(460, padL + entries.length * (bw + gap) + 12);
-        const bars = entries.map(([st, cnt], i) => {
-          const x = padL + i * (bw + gap);
-          const h = Math.max(4, (cnt / maxV) * (ch - padT - padB));
-          const y = ch - padB - h;
-          const colors = ["#0f3a6e","#0e7490","#1d4ed8","#047857","#5b21b6","#9a3412","#b45309","#334155"];
-          return `<rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="5" fill="${colors[i%colors.length]}"/>
-            <text x="${x+bw/2}" y="${y-4}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">${cnt}</text>
-            <text x="${x+bw/2}" y="${ch-8}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">${st}</text>`;
+      // Render Master Station-wise Summary Matrix Table
+      const mWrap = document.getElementById("dash-matrix-wrap");
+      const mBadge = document.getElementById("dash-matrix-total-badge");
+      if (mBadge) mBadge.textContent = `कुल एसेट: ${grandTotal} | CO: ${cos.length} | Diamond: ${dms.length}`;
+      if (mWrap) {
+        const angBySt = (ASSET_DB.summary && ASSET_DB.summary.anglesByStation) || {};
+        const cell = (v, col) => v > 0 ? `<span style="${col ? "color:" + col + ";" : ""}">${v}</span>` : `<span class="te-matrix-zero">—</span>`;
+        let tPx = 0, t12 = 0, t85 = 0, tCo = 0, tDm = 0, tLw = 0, tCu = 0, tBr = 0, tGj = 0, tSj = 0, tAll = 0;
+        const rowsHtml = stOrder.map(st => {
+          const vPx = pxSt[st] || 0;
+          const v12 = (angBySt[st] && angBySt[st]["1 in 12"]) || 0;
+          const v85 = (angBySt[st] && angBySt[st]["1 in 8.5"]) || 0;
+          const vCo = coSt[st] || 0;
+          const vDm = dmSt[st] || 0;
+          const vLw = lwrSt[st] || 0;
+          const vCu = curSt[st] || 0;
+          const vBr = brSt[st] || 0;
+          const vGj = gjSt[st] || 0;
+          const vSj = sejSt[st] || 0;
+          const vAll = vPx + vLw + vCu + vBr + vGj + vSj;
+          tPx += vPx; t12 += v12; t85 += v85; tCo += vCo; tDm += vDm;
+          tLw += vLw; tCu += vCu; tBr += vBr; tGj += vGj; tSj += vSj; tAll += vAll;
+          const fullName = (ASSET_DB.stationNames && ASSET_DB.stationNames[st]) || st;
+          const kmTxt = DASH_KM_LABELS[st] ? `KM ${DASH_KM_LABELS[st]}` : "";
+          const hiCls = dashHighlightSt === st ? " highlighted" : "";
+          return `<tr class="te-matrix-row${hiCls}" data-matrix-st="${escHtml(st)}" title="${escHtml(fullName)} — क्लिक कर P. Xing खोलें">
+            <td><div>${escHtml(fullName)}</div>${kmTxt ? `<div style="font-size:9.5px;color:#64748b;font-weight:600;">${kmTxt}</div>` : ""}</td>
+            <td>${cell(vPx, "#0f3a6e")}</td>
+            <td style="font-size:10.5px;color:#334155;">${v12} / ${v85}</td>
+            <td>${cell(vCo, "#475569")}</td>
+            <td>${cell(vDm, "#be123c")}</td>
+            <td>${cell(vLw, "#0e7490")}</td>
+            <td>${cell(vCu, "#5b21b6")}</td>
+            <td>${cell(vBr, "#9a3412")}</td>
+            <td>${cell(vGj, "#065f46")}</td>
+            <td>${cell(vSj, "#1d4ed8")}</td>
+            <td style="background:rgba(15,58,110,0.05);color:#0b2d56;font-weight:900;">${vAll}</td>
+          </tr>`;
         }).join("");
-        stEl.innerHTML = `<svg viewBox="0 0 ${svgW} ${ch}" width="100%" style="max-height:190px;display:block;">${bars}</svg>`;
-      }
 
-      // SVG Donut Chart: Bridge Categories
-      const brEl = document.getElementById("dash-br-chart");
-      if (brEl) {
-        const maj = BRIDGE_DB.filter(b => b.cat === "Major").length;
-        const min = BRIDGE_DB.filter(b => b.cat === "Minor").length;
-        const rob = BRIDGE_DB.filter(b => b.usage === "ROB").length;
-        const oth = Math.max(0, BRIDGE_DB.length - maj - min - rob);
-        const segs = [
-          { l: "Minor", v: min, c: "#0e7490" },
-          { l: "Major", v: maj, c: "#dc2626" },
-          { l: "ROB",   v: rob, c: "#f59e0b" },
-          { l: "FOB/RUB", v: oth, c: "#6366f1" }
-        ].filter(s => s.v > 0);
-        const tot = segs.reduce((a, s) => a + s.v, 0) || 1;
-        const R = 52, C = 2 * Math.PI * R; let off = 0;
-        const arcs = segs.map(s => {
-          const len = (s.v / tot) * C;
-          const el = `<circle cx="70" cy="70" r="${R}" fill="none" stroke="${s.c}" stroke-width="20" stroke-dasharray="${len.toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 70 70)"/>`;
-          off += len; return el;
-        }).join("");
-        const legend = segs.map(s => `<div style="display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;"><span style="width:10px;height:10px;border-radius:3px;background:${s.c};display:inline-block;"></span>${s.l}: ${s.v}</div>`).join("");
-        brEl.innerHTML = `<svg width="140" height="140" viewBox="0 0 140 140">${arcs}<text x="70" y="68" text-anchor="middle" font-size="18" font-weight="900" fill="#0b2d56">${BRIDGE_DB.length}</text><text x="70" y="83" text-anchor="middle" font-size="10" font-weight="700" fill="#64748b">Bridges</text></svg><div style="display:flex;flex-direction:column;gap:6px;">${legend}</div>`;
+        mWrap.innerHTML = `<table class="te-matrix-tbl">
+          <thead>
+            <tr>
+              <th>Station (KM Zone)</th>
+              <th>P. Xing</th>
+              <th>1 in 12 / 8.5</th>
+              <th>Cross Over</th>
+              <th>Diamond</th>
+              <th>LWR*</th>
+              <th>Curve*</th>
+              <th>Bridge*</th>
+              <th>Glued Joint*</th>
+              <th>SEJ*</th>
+              <th>Total Assets</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+          <tfoot>
+            <tr class="te-matrix-total-row">
+              <td>TOTAL (MTJ–OKA)</td>
+              <td>${tPx}</td>
+              <td>${t12} / ${t85}</td>
+              <td>${tCo}</td>
+              <td>${tDm}</td>
+              <td>${tLw}</td>
+              <td>${tCu}</td>
+              <td>${tBr}</td>
+              <td>${tGj}</td>
+              <td>${tSj}</td>
+              <td>${tAll}</td>
+            </tr>
+          </tfoot>
+        </table>`;
+
+        mWrap.querySelectorAll("[data-matrix-st]").forEach(tr => {
+          tr.onclick = () => openStationInPxing(tr.dataset.matrixSt);
+        });
       }
 
       // Pending red defects

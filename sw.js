@@ -1,5 +1,5 @@
 /* Track EduTech Offline-First Service Worker (v3) */
-const CACHE_NAME = 'track-edutech-pwa-v3';
+const CACHE_NAME = 'track-edutech-pwa-v4';
 const CORE_ASSETS = [
   './',
   './index.html',
