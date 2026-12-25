@@ -1,5 +1,5 @@
-/* TMS ADEN/TKD Offline-First Service Worker (v5) */
-const CACHE_NAME = 'track-edutech-pwa-v5';
+/* TMS ADEN/TKD Offline-First Service Worker (v6) */
+const CACHE_NAME = 'track-edutech-pwa-v6';
 const CORE_ASSETS = [
   './',
   './index.html',

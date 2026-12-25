@@ -289,6 +289,118 @@
     }
     .te-matrix-row.highlighted .te-rank-pill { background: #b45309; color: #ffffff; }
 
+  
+    /* --- Inspection Register & Daily Note Diary --- */
+    .te-insp-subtabs {
+      display: flex; flex-wrap: wrap; gap: 6px; padding: 6px;
+      border-radius: 12px; background: #e2e8f0; border: 1px solid #cbd5e1;
+    }
+    .te-insp-subtab {
+      flex: 1 1 auto; min-width: 150px; padding: 8px 12px; border-radius: 9px;
+      border: none; background: transparent; color: #334155;
+      font-size: 12px; font-weight: 800; cursor: pointer; transition: all 0.14s ease;
+    }
+    .te-insp-subtab.active {
+      background: linear-gradient(135deg, #0b2d56 0%, #1d4ed8 100%);
+      color: #ffffff; box-shadow: 0 3px 10px rgba(11,45,86,0.22);
+    }
+    .te-insp-type-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+    }
+    @media (min-width: 720px) { .te-insp-type-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @media (min-width: 1100px) { .te-insp-type-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+    .te-insp-type-btn {
+      text-align: left; padding: 9px 10px; border-radius: 11px;
+      border: 1.5px solid #cbd5e1; background: #ffffff; color: #0f172a;
+      cursor: pointer; transition: all 0.14s ease; display: flex; flex-direction: column; gap: 2px;
+    }
+    .te-insp-type-btn:hover { transform: translateY(-1px); border-color: #2563eb; background: #eff6ff; }
+    .te-insp-type-btn.active {
+      background: linear-gradient(135deg, #0b2d56 0%, #1e40af 100%);
+      color: #ffffff; border-color: #f59e0b; box-shadow: 0 4px 12px rgba(29,78,216,0.28);
+    }
+    .te-insp-type-btn .tt-lbl { font-size: 12px; font-weight: 900; line-height: 1.25; }
+    .te-insp-type-btn .tt-sub { font-size: 10px; font-weight: 600; color: #64748b; }
+    .te-insp-type-btn.active .tt-sub { color: #fde68a; }
+    .te-insp-fgrid {
+      display: grid; grid-template-columns: 1fr; gap: 10px;
+    }
+    @media (min-width: 640px) { .te-insp-fgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 960px) { .te-insp-fgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .te-insp-lbl { display: block; font-size: 11px; font-weight: 800; color: #334155; margin-bottom: 3px; }
+    .te-insp-inp {
+      width: 100%; padding: 7px 9px; border-radius: 8px;
+      border: 1.5px solid #cbd5e1; background: #ffffff; color: #0f172a;
+      font-size: 12px; font-weight: 600; box-sizing: border-box;
+    }
+    .te-insp-inp:focus { outline: none; border-color: #1d4ed8; box-shadow: 0 0 0 2px rgba(29,78,216,0.16); }
+    .te-chk-list { display: grid; grid-template-columns: 1fr; gap: 7px; }
+    @media (min-width: 820px) { .te-chk-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .te-chk-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 8px 10px; border-radius: 10px; border: 1.5px solid #cbd5e1; background: #f8fafc;
+      transition: all 0.12s ease;
+    }
+    .te-chk-row.st-ok { background: #f0fdf4; border-color: #86efac; }
+    .te-chk-row.st-watch { background: #fffbeb; border-color: #fcd34d; }
+    .te-chk-row.st-defect { background: #fef2f2; border-color: #f87171; }
+    .te-chk-txt { font-size: 11.5px; font-weight: 700; color: #0f172a; flex: 1 1 180px; }
+    .te-chk-btns { display: flex; gap: 4px; flex-shrink: 0; }
+    .te-chk-b {
+      padding: 3.5px 7.5px; border-radius: 6px; border: 1px solid #cbd5e1;
+      background: #ffffff; color: #475569; font-size: 10.5px; font-weight: 800; cursor: pointer;
+    }
+    .te-chk-b.ok.on { background: #16a34a; border-color: #15803d; color: #fff; }
+    .te-chk-b.watch.on { background: #d97706; border-color: #b45309; color: #fff; }
+    .te-chk-b.defect.on { background: #dc2626; border-color: #b91c1c; color: #fff; }
+    .te-insp-def-row {
+      display: grid; grid-template-columns: 1fr; gap: 6px;
+      padding: 9px; border-radius: 10px; border: 1px solid #fecaca; background: #fff7f7;
+    }
+    @media (min-width: 820px) {
+      .te-insp-def-row { grid-template-columns: 110px 1fr 110px 110px 115px 100px 36px; align-items: end; }
+    }
+    .te-insp-btn {
+      padding: 8px 14px; border-radius: 9px; border: none;
+      font-size: 12px; font-weight: 800; cursor: pointer; transition: opacity 0.14s ease;
+    }
+    .te-insp-btn:hover { opacity: 0.9; }
+    .te-diary-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 720px) { .te-diary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1100px) { .te-diary-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .te-diary-guide-card {
+      padding: 11px 12px; border-radius: 12px; border: 1px solid #cbd5e1; background: #ffffff;
+      box-shadow: 0 2px 6px rgba(15,23,42,0.04); font-size: 11.2px; line-height: 1.5; color: #334155;
+    }
+    .te-diary-guide-card h4 { margin: 0 0 5px 0; font-size: 12px; font-weight: 900; color: #0b2d56; }
+    .te-diary-guide-card ul { margin: 0; padding-left: 16px; }
+    .te-diary-tag {
+      padding: 4px 9px; border-radius: 999px; border: 1.5px solid #cbd5e1;
+      background: #ffffff; color: #334155; font-size: 11px; font-weight: 800; cursor: pointer;
+    }
+    .te-diary-tag.on { background: #0f3a6e; border-color: #0b2d56; color: #fde68a; }
+    .te-insp-rec-card {
+      padding: 11px 13px; border-radius: 12px; border: 1px solid #cbd5e1; background: #ffffff;
+      box-shadow: 0 2px 6px rgba(15,23,42,0.04); display: flex; flex-direction: column; gap: 7px;
+    }
+    .te-insp-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800;
+    }
+    .te-insp-alert {
+      padding: 8px 11px; border-radius: 9px; font-size: 11.5px; font-weight: 800;
+      border: 1.5px solid #cbd5e1; background: #f0fdf4; color: #166534;
+    }
+    .te-insp-alert.warn { background: #fffbeb; border-color: #f59e0b; color: #92400e; }
+    .te-insp-alert.bad { background: #fef2f2; border-color: #dc2626; color: #991b1b; }
+    .te-insp-dash-card {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 15px; border-radius: 14px;
+      background: linear-gradient(95deg, #0b2d56 0%, #0e7490 60%, #1d4ed8 100%);
+      color: #ffffff; box-shadow: 0 4px 12px rgba(11,45,86,0.18);
+    }
+    #panel-insp { max-width: 100%; overflow-x: hidden; }
+
   </style>
   <style>
     * { box-sizing: border-box; }
@@ -1358,6 +1470,7 @@
             <button type="button" data-tab="bridge" class="nav-tab px-3 py-1 rounded-md font-semibold cursor-pointer whitespace-nowrap">4. Bridge (<span id="nav-bridge-count">162</span>)</button>
             <button type="button" data-tab="gj" class="nav-tab px-3 py-1 rounded-md font-semibold cursor-pointer whitespace-nowrap">5. Glued Joint</button>
             <button type="button" data-tab="sej" class="nav-tab px-3 py-1 rounded-md font-semibold cursor-pointer whitespace-nowrap">6. SEJ (113)</button>
+            <button type="button" data-tab="insp" class="nav-tab px-3 py-1 rounded-md font-semibold cursor-pointer whitespace-nowrap">📋 इंस्पेक्शन (<span id="nav-insp-count">0</span>)</button>
             <button type="button" data-tab="assets" class="nav-tab px-3 py-1 rounded-md font-semibold cursor-pointer whitespace-nowrap">एसेट रजिस्टर (<span id="nav-asset-total">573</span>)</button>
             <button type="button" data-tab="saved" class="nav-tab px-3 py-1 rounded-md font-semibold cursor-pointer whitespace-nowrap">सेव रिपोर्ट (<span id="nav-saved-count">0</span>)</button>
             <button type="button" data-tab="guide" class="nav-tab px-3 py-1 rounded-md font-semibold cursor-pointer whitespace-nowrap">IRPWM गाइड</button>
@@ -1428,6 +1541,17 @@
 
         <div id="dash-kpi-grid" class="te-kpi-grid"></div>
         <div id="dash-meta-strip" class="te-dash-meta-strip"></div>
+        <section id="dash-insp-strip" class="te-insp-dash-card">
+          <div>
+            <div style="font-size:13.5px;font-weight:900;">📋 इंस्पेक्शन रजिस्टर व डेली नोट डायरी (13 IRPWM प्रकार)</div>
+            <div style="font-size:11px;color:#dbeafe;margin-top:2px;">Push Trolley • On-Foot • Foot Plate • Night Foot Plate • Rear Window • OMS • TRT • TRC • USFD • LWR/SEJ • TTM • Monsoon</div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:7px;">
+            <span id="dash-insp-stats" style="font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,0.18);color:#fde68a;">0 इंस्पेक्शन • 0 डायरी</span>
+            <button type="button" data-dash-go="insp" style="padding:7px 13px;border-radius:9px;background:#f59e0b;color:#0b2d56;font-size:12px;font-weight:900;border:none;cursor:pointer;">खोलें →</button>
+          </div>
+        </section>
+
 
         <section class="te-dash-controls">
           <div class="te-mode-pills" id="dash-mode-bar">
@@ -1805,7 +1929,235 @@
         </div>
       </div>
 
-      <!-- ================= TAB 2: ASSET REGISTER EXPLORER ================= -->
+            <!-- ================= TAB: INSPECTION REGISTER & DAILY DIARY ================= -->
+      <div id="panel-insp" class="hidden space-y-4">
+        <section class="rounded-2xl te-hero p-4 sm:p-5 shadow-md">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+            <div>
+              <span class="te-ai-badge">IRPWM INSPECTION REGISTER &amp; DAILY DIARY • ADEN/TKD</span>
+              <h2 class="text-lg sm:text-xl font-extrabold mt-1">📋 इंस्पेक्शन रजिस्टर एवं डेली नोट डायरी</h2>
+              <p class="text-xs" style="color:#dbeafe;">Push Trolley • On-Foot • Foot Plate • Night FP • Rear Window • OMS • TRT • TRC • USFD • LWR/SEJ • TTM • Monsoon • Officer</p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;" id="insp-hero-stats"></div>
+          </div>
+        </section>
+
+        <div class="te-insp-subtabs">
+          <button type="button" class="te-insp-subtab active" data-insp-sub="new">📝 नया इंस्पेक्शन दर्ज करें</button>
+          <button type="button" class="te-insp-subtab" data-insp-sub="diary">📒 डेली नोट डायरी व चेकलिस्ट गाइड</button>
+          <button type="button" class="te-insp-subtab" data-insp-sub="reg">📚 सेव रजिस्टर व स्टेटस (<span id="insp-reg-cnt">0</span>)</button>
+        </div>
+
+        <!-- SUB-TAB 1: NEW INSPECTION FORM -->
+        <div id="insp-sub-new" class="space-y-4">
+          <section class="te-card-white space-y-2.5">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;">
+              <h3 class="text-sm font-extrabold" style="color:#0b2d56;">1. इंस्पेक्शन का प्रकार चुनें (13 आवश्यक IRPWM प्रकार)</h3>
+              <span id="insp-freq-badge" class="te-dash-meta-pill">आवृत्ति: —</span>
+            </div>
+            <div id="insp-type-grid" class="te-insp-type-grid"></div>
+          </section>
+
+          <section class="te-card-white space-y-3">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;">
+              <h3 class="text-sm font-extrabold" id="insp-form-title" style="color:#0b2d56;">2. बुनियादी विवरण</h3>
+              <div id="insp-live-badges" style="display:flex;flex-wrap:wrap;gap:5px;"></div>
+            </div>
+
+            <div class="te-insp-fgrid">
+              <div><label class="te-insp-lbl">दिनांक (Date)</label><input id="insp-date" type="date" class="te-insp-inp"/></div>
+              <div><label class="te-insp-lbl">समय (From – To)</label><input id="insp-time" type="text" placeholder="08:00 - 11:30" class="te-insp-inp"/></div>
+              <div>
+                <label class="te-insp-lbl">स्टेशन / ज़ोन (Station)</label>
+                <select id="insp-station" class="te-insp-inp">
+                  <option value="ALL">MTJ–OKA (पूरा सेक्शन)</option>
+                  <option value="PWL">PWL (Palwal)</option>
+                  <option value="AST">AST (Asaoti)</option>
+                  <option value="PYLA">PYLA (Piyala)</option>
+                  <option value="BVH">BVH (Ballabgarh)</option>
+                  <option value="FDN">FDN (Faridabad New Town)</option>
+                  <option value="FDB">FDB (Faridabad)</option>
+                  <option value="TKDC">TKDC (Tughlakabad Cabin)</option>
+                  <option value="TKD">TKD (Tughlakabad)</option>
+                </select>
+              </div>
+              <div>
+                <label class="te-insp-lbl">लाइन (Line)</label>
+                <select id="insp-line" class="te-insp-inp">
+                  <option value="UP">UP</option>
+                  <option value="DN">DN</option>
+                  <option value="IIIrd Line">IIIrd Line</option>
+                  <option value="IVth Line">IVth Line</option>
+                  <option value="UP & DN">UP &amp; DN</option>
+                  <option value="All Lines">All Lines</option>
+                  <option value="Loop / Yard">Loop / Yard</option>
+                </select>
+              </div>
+              <div><label class="te-insp-lbl">KM From (से)</label><input id="insp-km-from" type="text" placeholder="उदा. 1479/400" class="te-insp-inp"/></div>
+              <div><label class="te-insp-lbl">KM To (तक)</label><input id="insp-km-to" type="text" placeholder="उदा. 1492/200" class="te-insp-inp"/></div>
+              <div><label class="te-insp-lbl">इंस्पेक्टर नाम</label><input id="insp-by" type="text" placeholder="नाम दर्ज करें" class="te-insp-inp"/></div>
+              <div>
+                <label class="te-insp-lbl">पद (Designation)</label>
+                <select id="insp-desig" class="te-insp-inp">
+                  <option value="JE/P.Way">JE / P.Way</option>
+                  <option value="SSE/P.Way">SSE / P.Way</option>
+                  <option value="SSE/P.Way Incharge">SSE / P.Way (Incharge)</option>
+                  <option value="ADEN/TKD">ADEN / TKD</option>
+                  <option value="Sr.DEN">Sr.DEN</option>
+                  <option value="Keyman / Mate">Keyman / Mate</option>
+                </select>
+              </div>
+              <div><label class="te-insp-lbl">साथ में मौजूद स्टाफ (Accompanied By)</label><input id="insp-with" type="text" placeholder="Keyman / Mate / Trolleyman" class="te-insp-inp"/></div>
+              <div><label class="te-insp-lbl" id="insp-ref-lbl">ट्रेन / ट्रॉली / ब्लॉक / मशीन नं.</label><input id="insp-ref" type="text" placeholder="उदा. 12952 / Trolley-2 / Block 90m" class="te-insp-inp"/></div>
+              <div><label class="te-insp-lbl">मौसम (Weather)</label>
+                <select id="insp-weather" class="te-insp-inp">
+                  <option value="Clear / Normal">साफ़ (Clear)</option>
+                  <option value="Hot / Summer">गर्मी (Hot / Summer)</option>
+                  <option value="Cold / Winter">सर्दी (Cold / Winter)</option>
+                  <option value="Fog / Low Visibility">कोहरा (Fog)</option>
+                  <option value="Rain / Monsoon">बारिश (Rain / Monsoon)</option>
+                  <option value="Night">रात्रि (Night)</option>
+                </select>
+              </div>
+              <div>
+                <label class="te-insp-lbl">समग्र राइडिंग / स्थिति</label>
+                <select id="insp-overall" class="te-insp-inp">
+                  <option value="Satisfactory">संतोषजनक (Good / Satisfactory)</option>
+                  <option value="Fair / Watch">सामान्य — निगरानी (Fair / Watch)</option>
+                  <option value="Needs Attention">ध्यान आवश्यक (Needs Attention)</option>
+                  <option value="Urgent Action">अति आवश्यक (Urgent Action)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Dynamic Special Metrics Box (OMS / TRC / TRT / LWR / USFD / TTM etc.) -->
+            <div id="insp-special-box"></div>
+          </section>
+
+          <section class="te-card-white space-y-2.5">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;">
+              <h3 class="text-sm font-extrabold" style="color:#0b2d56;">3. स्मार्ट इंस्पेक्शन चेकलिस्ट (क्लिक करें: ठीक / ध्यान दें / लाल दोष)</h3>
+              <button type="button" id="insp-all-ok-btn" class="te-insp-btn" style="background:#dcfce7;color:#166534;padding:5px 10px;font-size:11px;">✓ सभी ठीक (All OK)</button>
+            </div>
+            <div id="insp-checklist-mount" class="te-chk-list"></div>
+          </section>
+
+          <section class="te-card-white space-y-2.5">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;">
+              <h3 class="text-sm font-extrabold" style="color:#991b1b;">4. दर्ज किए गए दोष / स्पॉट नोट्स (Defects &amp; Observations)</h3>
+              <button type="button" id="insp-add-def-btn" class="te-insp-btn" style="background:#0f3a6e;color:#fff;padding:6px 11px;font-size:11px;">+ नया दोष / नोट जोड़ें</button>
+            </div>
+            <div id="insp-defects-mount" class="space-y-2"></div>
+            <div>
+              <label class="te-insp-lbl">सामान्य टिप्पणी / डेली नोट सारांश (General Remarks)</label>
+              <textarea id="insp-remarks" rows="3" class="te-insp-inp" placeholder="इंस्पेक्शन के मुख्य बिंदु, आवश्यक पैकिंग/मटेरियल, कॉशन ऑर्डर, गैंग निर्देश आदि लिखें..."></textarea>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;padding-top:4px;">
+              <button type="button" id="insp-save-btn" class="te-insp-btn" style="background:#16a34a;color:#fff;">💾 रजिस्टर में सेव करें</button>
+              <button type="button" id="insp-pdf-btn" class="te-insp-btn" style="background:#1d4ed8;color:#fff;">📄 A4 PDF डाउनलोड</button>
+              <button type="button" id="insp-sample-btn" class="te-insp-btn" style="background:#f59e0b;color:#0b2d56;">✨ उदाहरण डेटा भरें</button>
+              <button type="button" id="insp-clear-btn" class="te-insp-btn" style="background:#e2e8f0;color:#0f172a;">🧹 फॉर्म साफ़ करें</button>
+            </div>
+          </section>
+        </div>
+
+        <!-- SUB-TAB 2: DAILY NOTE DIARY & FIELD GUIDE -->
+        <div id="insp-sub-diary" class="hidden space-y-4">
+          <section class="te-card-white space-y-3">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+              <div>
+                <h3 class="text-sm font-extrabold" style="color:#0b2d56;">📖 सेक्शन इंस्पेक्शन — डेली नोट डायरी में क्या-क्या नोट करें? (Complete P-Way Checklist)</h3>
+                <p style="font-size:11px;color:#64748b;">अपने डेली नोट डायरी में ट्रैक से संबंधित सभी ज़रूरी बिंदु — नीचे से 1-क्लिक में टेम्पलेट कॉपी करें।</p>
+              </div>
+              <button type="button" id="diary-insert-tpl-btn" class="te-insp-btn" style="background:#0f3a6e;color:#fde68a;">📋 ये सभी हेडिंग्स डायरी में भरें</button>
+            </div>
+            <div id="diary-guide-grid" class="te-diary-grid"></div>
+          </section>
+
+          <section class="te-card-white space-y-3">
+            <h3 class="text-sm font-extrabold" style="color:#0b2d56;">✍️ आज की डेली नोट डायरी दर्ज करें</h3>
+            <div class="te-insp-fgrid">
+              <div><label class="te-insp-lbl">दिनांक</label><input id="diary-date" type="date" class="te-insp-inp"/></div>
+              <div><label class="te-insp-lbl">सेक्शन / KM</label><input id="diary-km" type="text" placeholder="उदा. PWL-AST, KM 1480-1492" class="te-insp-inp"/></div>
+              <div><label class="te-insp-lbl">रेल तापमान (tr °C)</label><input id="diary-temp" type="number" step="0.5" placeholder="उदा. 42" class="te-insp-inp"/></div>
+              <div><label class="te-insp-lbl">मौसम व स्टाफ</label><input id="diary-staff" type="text" placeholder="Clear | Keyman: राम, Mate: श्याम" class="te-insp-inp"/></div>
+            </div>
+            <div>
+              <span class="te-insp-lbl">मुख्य विषय चुनें (Tags)</span>
+              <div id="diary-tags-bar" style="display:flex;flex-wrap:wrap;gap:5px;"></div>
+            </div>
+            <div>
+              <label class="te-insp-lbl">आज के ट्रैक अवलोकन / नोट्स (Observations)</label>
+              <textarea id="diary-notes" rows="5" class="te-insp-inp" placeholder="रेल/वेल्ड, फास्टनिंग, गेज/XL, बैलास्ट कुशन, सेस/ड्रेनेज, ब्रिज, कॉशन बोर्ड, गैंग हाज़िरी व सुरक्षा से जुड़े सभी बिंदु लिखें..."></textarea>
+            </div>
+            <div class="te-insp-fgrid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));">
+              <div><label class="te-insp-lbl">की गई कार्रवाई (Action Taken)</label><textarea id="diary-action" rows="2" class="te-insp-inp" placeholder="ERC लगाए, जोनल बोल्ट कसा, पैकिंग कराया..."></textarea></div>
+              <div><label class="te-insp-lbl">कल की योजना (Next Day Plan)</label><textarea id="diary-next" rows="2" class="te-insp-inp" placeholder="कल KM 1485 पर SEJ/Ballast चेक..."></textarea></div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button type="button" id="diary-save-btn" class="te-insp-btn" style="background:#16a34a;color:#fff;">💾 डायरी सेव करें</button>
+              <button type="button" id="diary-pdf-btn" class="te-insp-btn" style="background:#1d4ed8;color:#fff;">📄 डायरी PDF डाउनलोड</button>
+            </div>
+          </section>
+
+          <section class="te-card-white space-y-2.5">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+              <h3 class="text-sm font-extrabold" style="color:#0b2d56;">🗂 सेव की गई डेली डायरी प्रविष्टियाँ (<span id="diary-saved-cnt">0</span>)</h3>
+              <input id="diary-search" type="text" placeholder="खोजें (KM, नोट, स्टाफ...)" class="te-insp-inp" style="max-width:230px;"/>
+            </div>
+            <div id="diary-list-mount" class="space-y-2"></div>
+          </section>
+        </div>
+
+        <!-- SUB-TAB 3: SAVED INSPECTION REGISTER & ANALYTICS -->
+        <div id="insp-sub-reg" class="hidden space-y-4">
+          <div id="insp-reg-kpis" class="te-kpi-grid"></div>
+
+          <section class="te-card-white space-y-2">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;">
+              <h3 class="text-sm font-extrabold" style="color:#0b2d56;">📊 प्रकार-वार इंस्पेक्शन चार्ट (कम → ज़्यादा / Low → High)</h3>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                <button type="button" id="insp-csv-btn" class="te-insp-btn" style="background:#065f46;color:#fff;padding:6px 10px;font-size:11px;">📊 मास्टर CSV</button>
+                <button type="button" id="insp-json-exp-btn" class="te-insp-btn" style="background:#0f3a6e;color:#fff;padding:6px 10px;font-size:11px;">💾 JSON बैकअप</button>
+                <label class="te-insp-btn" style="background:#f59e0b;color:#0b2d56;padding:6px 10px;font-size:11px;display:inline-flex;align-items:center;">📂 JSON मर्ज<input id="insp-json-imp" type="file" accept=".json" style="display:none;"/></label>
+              </div>
+            </div>
+            <div id="insp-type-chart" style="width:100%;overflow-x:auto;"></div>
+          </section>
+
+          <section class="te-card-white space-y-2.5">
+            <div class="te-insp-fgrid">
+              <div><label class="te-insp-lbl">इंस्पेक्शन प्रकार</label><select id="insp-flt-type" class="te-insp-inp"><option value="ALL">सभी प्रकार</option></select></div>
+              <div>
+                <label class="te-insp-lbl">स्टेशन</label>
+                <select id="insp-flt-st" class="te-insp-inp">
+                  <option value="ALL">सभी स्टेशन</option>
+                  <option value="PWL">PWL</option><option value="AST">AST</option><option value="PYLA">PYLA</option>
+                  <option value="BVH">BVH</option><option value="FDN">FDN</option><option value="FDB">FDB</option>
+                  <option value="TKDC">TKDC</option><option value="TKD">TKD</option>
+                </select>
+              </div>
+              <div>
+                <label class="te-insp-lbl">दोष स्थिति (Status)</label>
+                <select id="insp-flt-status" class="te-insp-inp">
+                  <option value="ALL">सभी रिकॉर्ड</option>
+                  <option value="OPEN">🔴 Open दोष वाले</option>
+                  <option value="CLOSED">✅ सभी Closed / Clear</option>
+                </select>
+              </div>
+              <div><label class="te-insp-lbl">खोजें (Search)</label><input id="insp-flt-q" type="text" placeholder="KM, ट्रेन, नाम, दोष..." class="te-insp-inp"/></div>
+            </div>
+            <div id="insp-reg-list" class="space-y-2"></div>
+          </section>
+
+          <section class="te-card-white space-y-2">
+            <h3 class="text-sm font-extrabold" style="color:#0b2d56;">📅 IRPWM मानक इंस्पेक्शन आवृत्ति संदर्भ (Quick Reference)</h3>
+            <div id="insp-freq-table" class="te-matrix-wrap"></div>
+          </section>
+        </div>
+      </div>
+
+<!-- ================= TAB 2: ASSET REGISTER EXPLORER ================= -->
       <div id="panel-assets" class="hidden space-y-4">
         <!-- Section Summary Table -->
         <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
@@ -5248,6 +5600,7 @@
       document.getElementById("panel-bridge").classList.toggle("hidden", tab !== "bridge");
       document.getElementById("panel-gj").classList.toggle("hidden", tab !== "gj");
       document.getElementById("panel-sej").classList.toggle("hidden", tab !== "sej");
+      document.getElementById("panel-insp").classList.toggle("hidden", tab !== "insp");
       document.getElementById("panel-assets").classList.toggle("hidden", tab !== "assets");
       document.getElementById("panel-saved").classList.toggle("hidden", tab !== "saved");
       document.getElementById("panel-guide").classList.toggle("hidden", tab !== "guide");
@@ -5257,6 +5610,7 @@
       document.getElementById("panel-help").classList.toggle("hidden", tab !== "help");
       if (tab === "assets") { renderAssetSummary(); renderAssetList(); }
       if (tab === "dash") { renderDashboard(); }
+      if (tab === "insp") { updateInspGlobalBadges(); renderInspRegister(); renderDiaryList(); }
       if (tab === "saved") { renderSavedList(); }
       if (tab === "lwr") { renderLwrSelectors(); renderLwrSheet(); }
       if (tab === "curve") { renderCurveSelectors(); renderCurveSheet(); }
@@ -8079,6 +8433,17 @@
 
     const AI_KB = [
       {
+        id: "insp_register_diary",
+        keys: ["push trolley", "पुश ट्रॉली", "on foot", "ऑन फुट", "foot plate", "फुट प्लेट", "night foot plate", "नाइट फुट प्लेट", "rear window", "रियर विंडो", "oms", "ओएमएस", "trt", "टीआरटी", "trc", "टीआरसी", "daily diary", "डायरी", "नोट डायरी", "इंस्पेक्शन रजिस्टर"],
+        title: "इंस्पेक्शन रजिस्टर (13 प्रकार) व डेली नोट डायरी गाइड",
+        body: `<strong>TMS ADEN/TKD</strong> में नया <strong>"📋 इंस्पेक्शन"</strong> टैब जोड़ा गया है:<br>
+        • <strong>13 प्रकार:</strong> Push Trolley, On-Foot, Day Foot Plate, Night Foot Plate, Rear Window (LV), OMS, TRT, TRC, USFD, LWR/SEJ Patrol, TTM/MTT, Monsoon/Bridge और Senior Officer.<br>
+        • <strong>डेली नोट डायरी में क्या नोट करें:</strong> (1) दिनांक/तापमान/KM/स्टाफ, (2) रेल व वेल्ड क्रैक/फ्लो/USFD, (3) फिश प्लेट/ग्लूड जॉइंट/SEJ/ERC/लाइनर/रबर पैड, (4) गेज/XL/ट्विस्ट/वर्साइन, (5) बैलास्ट कुशन (&lt;250mm), सेस व ड्रेनेज, (6) ब्रिज अप्रोच/HFL/बाउंड्री, (7) बोर्ड, सिग्नल, कीमैन व रात्रि पेट्रोलमैन सुरक्षा, (8) कार्य प्रगति, SOD क्लियरेंस व अनुपालन.<br>
+        • हर इंस्पेक्शन की <strong>A4 PDF, CSV एक्सपोर्ट व JSON मर्ज</strong> उपलब्ध है।`,
+        actions: [{ label: "📋 इंस्पेक्शन रजिस्टर खोलें", tab: "insp" }],
+        follow: ["LWR तापमान अलर्ट ΔT क्या होता है?", "1 in 12 और 1 in 8.5 में अंतर", "USFD दोष IMR IMRW क्या है?"]
+      },
+      {
         id: "diff_12_85",
         keys: ["1 in 12", "1/12", "1 in 8.5", "1/8.5", "antar", "difference", "तुलना", "अंतर", "turnout", "टर्नआउट"],
         title: "1 in 12 बनाम 1 in 8.5 टर्नआउट तुलना (IRPWM / RDSO)",
@@ -9815,6 +10180,7 @@
       const gjs = GJ_DB || [];
       const sejs = SEJ_DB || [];
       const grandTotal = pts.length + lwrs.length + curves.length + bridges.length + gjs.length + sejs.length;
+      if (typeof updateInspGlobalBadges === "function") updateInspGlobalBadges();
 
       const cards = [
         { tab: "form",   n: pts.length,     l: "1. P. Xing",     c: "#0f3a6e", bg: "#eff6ff" },
@@ -10531,6 +10897,941 @@
     renderSelectors();
     renderProformaSheet();
     switchTab(state.activeTab);
+
+    // ================= INSPECTION REGISTER & DAILY NOTE DIARY MODULE =================
+    const INSP_LS_KEY = "tms_aden_tkd_insp_reg_v1";
+    const DIARY_LS_KEY = "tms_aden_tkd_daily_diary_v1";
+
+    const INSP_TYPES = [
+      {
+        id: "push_trolley", icon: "🛷", label: "पुश ट्रॉली", pdf: "Push Trolley Inspection",
+        sub: "Push Trolley", color: "#0f3a6e", freq: "JE: मासिक | SSE: पाक्षिक/मासिक | ADEN: 2 माह",
+        refLabel: "ट्रॉली नं. / ब्लॉक / प्रोटेक्शन",
+        checks: [
+          ["ट्रैक गेज व क्रॉस लेवल (Gauge & XL)", "Gauge & Cross Level"],
+          ["अलाइनमेंट, किंक व स्विंग", "Alignment / Kinks / Swing"],
+          ["स्लीपर क्रैक / स्क्यू / स्पेसिंग", "Sleeper Crack / Skew / Spacing"],
+          ["ERC, GFN लाइनर व रबर पैड", "ERC / GFN Liner / GR Pad"],
+          ["बैलास्ट कुशन व शोल्डर प्रोफ़ाइल", "Ballast Cushion & Shoulder"],
+          ["सेस चौड़ाई व साइड ड्रेनेज", "Cess Width & Side Drainage"],
+          ["SEJ गैप, क्रीप व Glued Joint", "SEJ Gap / Creep / Glued Joint"],
+          ["ब्रिज अप्रोच व गार्ड रेल", "Bridge Approach & Guard Rail"],
+          ["व्हिस्ल/स्पीड/TSR बोर्ड दृश्यता", "Whistle / Speed / TSR Boards"],
+          ["ट्रॉली सुरक्षा उपकरण (झंडी/डेटोनेटर/HS लैंप)", "Flags / Detonators / HS Lamp"]
+        ]
+      },
+      {
+        id: "on_foot", icon: "🚶", label: "ऑन फुट", pdf: "On-Foot Inspection",
+        sub: "On-Foot Walk", color: "#047857", freq: "Keyman: दैनिक | JE/SSE: मासिक / 3 माह (बीट अनुसार)",
+        refLabel: "बीट नं. / गैंग नं.",
+        checks: [
+          ["रेल हेड/वेब/फुट क्रैक व वियर", "Rail Crack / Wear / Corrugation"],
+          ["AT/FB वेल्ड कप्ड/क्रैक जांच", "AT/FB Weld Condition"],
+          ["फिश प्लेट बोल्ट व ऑइलिंग-ग्रीसिंग", "Fish Plate Bolts & Oiling"],
+          ["मिसिंग/लूज़/टूटे ERC व लाइनर", "Missing / Loose / Broken ERC"],
+          ["ग्लूड जॉइंट गैप व इन्सुलेशन", "Glued Joint Gap & Insulation"],
+          ["चेक रेल व विंग रेल क्लियरेंस", "Check Rail & Wing Rail Clearance"],
+          ["क्रीप मार्क व SEJ गैप", "Creep Marks & SEJ Gap"],
+          ["मड-पंपिंग व लूज़ पैकिंग स्पॉट", "Mud Pumping / Loose Packing"],
+          ["सेस कट, जलभराव व झाड़ी कटाई", "Cess Cut / Drainage / Jungle"],
+          ["कीमैन रजिस्टर व टूल्स जांच", "Keyman Register & Tools"]
+        ]
+      },
+      {
+        id: "foot_plate", icon: "🚂", label: "फुट प्लेट", pdf: "Day Foot Plate Inspection",
+        sub: "Day Foot Plate", color: "#1d4ed8", freq: "JE: पाक्षिक | SSE: मासिक | ADEN: 2 माह",
+        refLabel: "ट्रेन नं. / लोको नं. / LP नाम",
+        checks: [
+          ["समग्र राइडिंग क्वालिटी (Jerk/Lurch)", "Overall Riding Quality"],
+          ["ब्रिज अप्रोच पर झटका/धंसाव", "Bridge Approach Feel"],
+          ["कर्व एंट्री/एग्ज़िट व ट्रांज़िशन", "Curve Entry / Exit Smoothness"],
+          ["पॉइंट व क्रॉसिंग पर किक/स्विंग", "P. Xing Lateral Kick / Swing"],
+          ["व्हिस्ल व स्पीड बोर्ड दृश्यता", "Whistle / Speed Boards Sighting"],
+          ["कॉशन ऑर्डर बनाम बोर्ड मिलान", "Caution Order vs Board Check"],
+          ["सिग्नल दृश्यता व झाड़ी बाधा", "Signal Sighting / Vegetation"],
+          ["मवेशी / अतिक्रमण / ट्रेसपासिंग", "Cattle / Encroachment / Trespass"],
+          ["ट्रैक साइड कार्यस्थल सुरक्षा", "Worksite Banner / Flagmen"],
+          ["लोको स्पीडोमीटर / चाल गति मिलान", "Sectional Speed Adherence"]
+        ]
+      },
+      {
+        id: "night_fp", icon: "🌙", label: "नाइट फुट प्लेट", pdf: "Night Foot Plate Inspection",
+        sub: "Night Foot Plate", color: "#4338ca", freq: "JE/SSE/ADEN: मासिक (रात्रि समय 22:00–05:00)",
+        refLabel: "ट्रेन नं. / लोको नं. / LP नाम",
+        checks: [
+          ["रात्रि पेट्रोलमैन की उपस्थिति व सतर्कता", "Night Patroller Alertness"],
+          ["HS लैंप, डेटोनेटर व बीट टाइमिंग", "HS Lamp / Detonators / Beat"],
+          ["रिफ्लेक्टिव स्पीड/TSR बोर्ड चमक", "Reflective Boards Visibility"],
+          ["कार्यस्थल लाल बत्ती व कौशन इंडिकेटर", "Worksite Red Lamps / Indicators"],
+          ["लोको हेडलाइट व फ्लैशर दृश्यता", "Loco Headlight & Flasher"],
+          ["खराब राइडिंग / झटके (KM / OHE Mast)", "Bad Riding Spots (KM/Mast)"],
+          ["अनधिकृत क्रॉसिंग व अतिक्रमण", "Unauthorized Crossing Check"],
+          ["सिग्नल एस्पेक्ट स्पष्टता", "Signal Aspect Visibility"]
+        ]
+      },
+      {
+        id: "rear_window", icon: "🪟", label: "रियर विंडो", pdf: "Rear Window Inspection",
+        sub: "Rear Window / LV", color: "#0e7490", freq: "JE/SSE: मासिक | ADEN: 2 माह (Last Vehicle)",
+        refLabel: "ट्रेन नं. / SLR-LV कोच नं.",
+        checks: [
+          ["ट्रैक सीध (Straightness / Kinks)", "Track Alignment / Straightness"],
+          ["कर्व की स्मूदनेस व वर्साइन लुक", "Curve Smoothness"],
+          ["बैलास्ट शोल्डर व फुल सेक्शन प्रोफ़ाइल", "Ballast Shoulder & Profile"],
+          ["सेस की चौड़ाई, रेन कट व स्लिप", "Cess Width / Rain Cuts / Slips"],
+          ["साइड ड्रेन सफाई व जल निकासी", "Side Drains & Waterway"],
+          ["लैंड बाउंड्री व अतिक्रमण जांच", "Land Boundary & Encroachment"],
+          ["मटेरियल स्टैकिंग (SOD क्लियरेंस)", "Material Stacking Clear of SOD"],
+          ["कार्यस्थल बोर्ड व फ्लैगमैन", "Worksite Flags & Safety Boards"],
+          ["झाड़ी / पेड़ शाखा की बाधा", "Vegetation / Tree Obstruction"],
+          ["पॉइंट व क्रॉसिंग दृश्य जाँच", "P. Xing Visual Condition"]
+        ]
+      },
+      {
+        id: "oms", icon: "📊", label: "ओएमएस (OMS)", pdf: "OMS Inspection Report",
+        sub: "Oscillation Mon.", color: "#9a3412", freq: "मासिक / द्वि-मासिक (IRPWM पैरा 608)",
+        refLabel: "OMS ट्रेन नं. / डिवाइस ID",
+        special: "oms",
+        checks: [
+          ["वर्टिकल पीक (Az > 0.15g / >0.20g)", "Vertical Peaks (Az)"],
+          ["लैटरल पीक (Ay > 0.15g / >0.20g)", "Lateral Peaks (Ay)"],
+          ["रिपीटर पीक जांच (पिछले रन से तुलना)", "Repeater Peaks vs Last Run"],
+          ["ब्रिज अप्रोच व SEJ पर पीक मिलान", "Bridge / SEJ Peak Correlation"],
+          ["पॉइंट व क्रॉसिंग पीक लोकेशन", "P. Xing Peak Verification"],
+          ["राइडिंग इंडेक्स (RI) सीमा में", "Riding Index (RI) Check"],
+          ["पीक अटेंशन हेतु गैंग/मशीन आदेश", "Gang / Machine Attention Issued"],
+          ["क्लोज़र एवं री-चेक तारीख तय", "Closure & Re-check Target"]
+        ]
+      },
+      {
+        id: "trt", icon: "🛠", label: "टीआरटी (TRT)", pdf: "TRT Work Inspection",
+        sub: "Track Relaying", color: "#b45309", freq: "प्रत्येक TRT ब्लॉक के दौरान अनिवार्य",
+        refLabel: "TRT मशीन नं. / ब्लॉक अवधि",
+        special: "trt",
+        checks: [
+          ["ब्लॉक स्वीकृति बनाम वास्तविक समय", "Block Sanctioned vs Actual"],
+          ["स्लीपर/पैनल लेइंग प्रगति व एलाइनमेंट", "Sleeper/Panel Progress & Line"],
+          ["60 Kg रेल/PSC स्लीपर व ERC कसावट", "Rail/Sleeper & ERC Tightening"],
+          ["बैलास्ट अनलोडिंग व प्रारंभिक पैकिंग", "Ballast & Initial Tamping"],
+          ["प्रारंभिक गति प्रतिबंध (20–30 kmph)", "Initial Speed Restriction (SR)"],
+          ["S&T डिस्कनेक्शन / Glued Joint मेमो", "S&T / Glued Joint Memo"],
+          ["कौशन बोर्ड व बैनर फ्लैग सुरक्षा", "Caution Boards & Banner Flag"],
+          ["बचा मटेरियल SOD से क्लियर", "Leftover Material Clear of SOD"],
+          ["AT वेल्डिंग व डिस्ट्रेसिंग प्लान", "AT Weld & Destressing Plan"]
+        ]
+      },
+      {
+        id: "trc", icon: "📈", label: "टीआरसी (TRC)", pdf: "TRC Analysis Inspection",
+        sub: "Track Recording Car", color: "#5b21b6", freq: "A/B रूट: 3–4 माह (IRPWM)",
+        refLabel: "TRC नं. / रन स्पीड",
+        special: "trc",
+        checks: [
+          ["TGI स्कोर समीक्षा (पिछले रन से तुलना)", "TGI Score vs Previous Run"],
+          ["अन-ईवननेस (UN) पीक पहचान", "Unevenness (UN) Peaks"],
+          ["अलाइनमेंट (AL) पीक पहचान", "Alignment (AL) Peaks"],
+          ["ट्विस्ट (TW) व क्रॉस लेवल (XL) पीक", "Twist (TW) & XL Peaks"],
+          ["गेज (GA) टाइट / वाइड स्पॉट", "Gauge (GA) Tight / Wide Spots"],
+          ["कर्व व ब्रिज अप्रोच गुणवत्ता", "Curve & Approach Quality"],
+          ["CSM/DUO/MTT कार्य योजना जारी", "Tamping Machine Action Plan"],
+          ["तत्काल अटेंशन वाले E/Urgent स्पॉट", "Urgent Category Defects"]
+        ]
+      },
+      {
+        id: "usfd", icon: "🔬", label: "यूएसएफडी (USFD)", pdf: "USFD Testing Inspection",
+        sub: "Rail/Weld Flaw", color: "#be123c", freq: "GMT अनुसार (IMR/IMRW/OBS)",
+        refLabel: "USFD मशीन ID / ऑपरेटर",
+        special: "usfd",
+        checks: [
+          ["IMR/IMRW दोष पर तुरंत क्लैम्प/JFP", "Clamp / JFP on IMR/IMRW"],
+          ["दोष के लिए आवश्यक गति प्रतिबंध (SR)", "SR Imposed if Required"],
+          ["रेल/वेल्ड पर पेंट मार्किंग सही", "Proper Paint Marking on Rail"],
+          ["OBS / DFWO दोष ट्रैकिंग रजिस्टर", "OBS / DFWO Register Updated"],
+          ["दोषग्रस्त रेल/वेल्ड बदलाव समय-सीमा", "Replacement Schedule Fixed"],
+          ["री-टेस्टिंग ड्यू डेट अपडेट", "Retesting Due Date Updated"]
+        ]
+      },
+      {
+        id: "lwr_sej", icon: "🌡", label: "LWR / SEJ पेट्रोल", pdf: "LWR SEJ Patrol Check",
+        sub: "ΔT & Creep", color: "#dc2626", freq: "पाक्षिक / तापमान अलर्ट अनुसार",
+        refLabel: "LWR / SEJ नं. व थर्मामीटर ID",
+        special: "lwr",
+        checks: [
+          ["रेल तापमान (tr) व ΔT सत्यापन", "Rail Temp (tr) & Delta-T"],
+          ["SEJ गैप LH/RH व टंग रेल संरेखण", "SEJ Gap LH/RH & Alignment"],
+          ["क्रीप मार्क व ब्रीदिंग लेंथ जांच", "Creep Marks & Breathing Length"],
+          ["बकलिंग / सन-किंक संकेतों की जांच", "Sun-Kink / Buckling Signs"],
+          ["ERC / लाइनर / बैलास्ट शोल्डर पर्याप्त", "Fittings & Ballast Shoulder"],
+          ["हॉट/कोल्ड पेट्रोलमैन ड्यूटी व उपकरण", "Hot/Cold Patroller Check"]
+        ]
+      },
+      {
+        id: "ttm", icon: "🚜", label: "टीटीएम / एमटीटी", pdf: "Tamping Machine (TTM) Inspection",
+        sub: "CSM / DUO / UNIMAT", color: "#065f46", freq: "प्रत्येक टैम्पिंग ब्लॉक के दौरान",
+        refLabel: "मशीन ID (CSM/DUO/UNIMAT)",
+        checks: [
+          ["ब्लॉक स्वीकृत बनाम उपयोग किया समय", "Block Granted vs Utilized"],
+          ["लिफ्ट (mm) व क्रॉस लेवल सही", "Lift (mm) & XL Accuracy"],
+          ["टैम्पिंग से पूर्व बैलास्ट उपलब्धता", "Adequate Ballast Before Work"],
+          ["पोस्ट-टैम्पिंग गेज/XL/वर्साइन जांच", "Post-Tamping Geometry Check"],
+          ["DGS स्टेबलाइजेशन / SR रिलीज़", "DGS Run & SR Relaxation"],
+          ["अप्रोच/रैंप सुरक्षित बनाए गए", "Safe Ramp Provided"]
+        ]
+      },
+      {
+        id: "monsoon", icon: "🌧", label: "मानसून / ब्रिज", pdf: "Monsoon & Bridge Safety Inspection",
+        sub: "Scour & Drainage", color: "#0369a1", freq: "मानसून पूर्व व मानसून में नियमित",
+        refLabel: "ब्रिज / वीक फ़ॉर्मेशन नं.",
+        checks: [
+          ["जलस्तर / HFL / डेंजर लेवल (DL) जांच", "Water Level / HFL / DL Check"],
+          ["वॉटर-वे व साइड ड्रेन सफाई", "Waterway & Drain Clearance"],
+          ["रेन कट, स्लिप व सेस कटाव जांच", "Rain Cuts / Slips / Cess"],
+          ["वीक फ़ॉर्मेशन / बोल्डर प्रोटेक्शन", "Weak Formation / Protection"],
+          ["वॉचमैन की उपस्थिति व मानसून रजिस्टर", "Watchman & Monsoon Register"],
+          ["आपातकालीन बैग/टॉर्च/साधन स्टॉक", "Emergency Tools & Bags Stock"]
+        ]
+      },
+      {
+        id: "officer", icon: "🚨", label: "वरिष्ठ अधिकारी", pdf: "Officer / Safety Inspection",
+        sub: "ADEN / Sr.DEN", color: "#7c2d12", freq: "वार्षिक / अर्द्ध-वार्षिक / स्पेशल",
+        refLabel: "मेमो नं. / निरीक्षण प्रकार",
+        checks: [
+          ["गैंग सुरक्षा, PPE व कार्यस्थल प्रोटेक्शन", "Gang Safety, PPE & Protection"],
+          ["सभी रजिस्टरों का अद्यतन संधारण", "All Track Registers Updated"],
+          ["लाल दोषों का समयबद्ध अनुपालन", "Timely Closure of Red Defects"],
+          ["P. Xing / LWR / Curve / Bridge मानक", "Asset Standards Compliance"],
+          ["स्टेशन यार्ड सफाई व SOD क्लियरेंस", "Yard Cleanliness & SOD"],
+          ["स्टाफ प्रशिक्षण व सुरक्षा जागरूकता", "Staff Safety Briefing"]
+        ]
+      }
+    ];
+
+    const DIARY_GUIDE_CARDS = [
+      { title: "1. 📅 बुनियादी हेडर विवरण", items: ["दिनांक, समय (कब से कब तक)", "मौसम व रेल तापमान (tr °C)", "ट्रेन / ट्रॉली / ब्लॉक नं.", "सेक्शन, लाइन व KM (से–तक)", "साथ मौजूद स्टाफ (Keyman/Mate/JE)"] },
+      { title: "2. 🔩 रेल एवं वेल्ड स्थिति", items: ["रेल सेक्शन (60 Kg / 52 Kg)", "क्रैक, फ्रैक्चर, फ्लो, स्केब, कोरोगेशन", "AT / FB वेल्ड कप्ड या क्रैक", "जोगल्ड फिश प्लेट व क्लैम्प", "USFD पेंटिंग व री-टेस्ट तारीख"] },
+      { title: "3. 🔗 जोड़, स्लीपर व फिटिंग्स", items: ["फिश प्लेट बोल्ट व ऑइलिंग-ग्रीसिंग", "ग्लूड जॉइंट गैप/इन्सुलेशन", "SEJ गैप (LH/RH) व क्रीप मार्क", "क्रैक/स्क्यू स्लीपर व स्पेसिंग", "मिसिंग/लूज़ ERC, GFN लाइनर, रबर पैड"] },
+      { title: "4. 📐 ट्रैक ज्योमेट्री", items: ["गेज (±5mm सीमा / कर्व सीमा)", "क्रॉस लेवल (XL) व ट्विस्ट", "अन-ईवननेस (UN) व अलाइनमेंट", "कर्व वर्साइन व सुपर-एलिवेशन (SE)", "P. Xing क्लियरेंस (Check/JOH/JON)"] },
+      { title: "5. 🪨 बैलास्ट, सेस व ड्रेनेज", items: ["क्लीन कुशन (<250mm लाल नोट)", "शोल्डर व क्रिब बैलास्ट की कमी", "मड-पंपिंग व लूज़ पैकिंग स्पॉट", "सेस चौड़ाई, रेन कट व स्लिप", "साइड ड्रेन जाम, जलभराव व वीक फ़ॉर्मेशन"] },
+      { title: "6. 🌉 ब्रिज, कर्व व बाउंड्री", items: ["ब्रिज अप्रोच सेटलमेंट / धंसाव", "गार्ड रेल बोल्ट / हुक बोल्ट / पैड", "HFL, Danger Level व स्काउर", "कर्व साइड वियर व ल्यूब्रिकेशन", "लैंड बाउंड्री पोस्ट व अतिक्रमण"] },
+      { title: "7. 🚩 बोर्ड, सिग्नल व पेट्रोलिंग", items: ["स्पीड / व्हिस्ल / TSR / कौशन बोर्ड", "OHE मास्ट नं. सहित दोष लोकेशन", "कॉशन ऑर्डर व बोर्ड मिलान", "कीमैन बीट रजिस्टर व रात्रि पेट्रोलमैन", "HS लैंप, डेटोनेटर, झाड़ी कटाई"] },
+      { title: "8. ⚠ कार्य, मटेरियल व अनुपालन", items: ["चल रहे ब्लॉक / पैकिंग की प्रगति", "मटेरियल स्टैकिंग SOD से क्लियर", "दोष प्राथमिकता (Urgent/High/Routine)", "ज़िम्मेदार JE/SSE/गैंग व टारगेट डेट", "पिछली डायरी के पेंडिंग बिंदुओं की स्थिति"] }
+    ];
+
+    const DIARY_TAGS = ["Rail/Weld", "Fittings", "Geometry", "Ballast/Drain", "Bridge/Curve", "Gang/Safety", "TSR/Block", "Material/SOD", "Patrolling", "Land/Encroach"];
+
+    const IRPWM_FREQ_ROWS = [
+      ["Push Trolley Inspection", "JE: मासिक | SSE: पाक्षिक / मासिक | ADEN: 2 माह", "पूरा सेक्शन (स्टेशन यार्ड सहित)"],
+      ["On-Foot Inspection", "Keyman: दैनिक | JE/SSE: बीट अनुसार", "100% ट्रैक पैदल जाँच"],
+      ["Day Foot Plate Inspection", "JE: पाक्षिक | SSE: मासिक | ADEN: 2 माह", "राइडिंग, बोर्ड, कॉशन व कार्यस्थल"],
+      ["Night Foot Plate Inspection", "JE / SSE / ADEN: मासिक", "रात्रि पेट्रोलमैन व रिफ्लेक्टिव बोर्ड"],
+      ["Rear Window / Last Vehicle", "JE / SSE: मासिक | ADEN: 2 माह", "सीध, सेस, ड्रेनेज, बाउंड्री व SOD"],
+      ["OMS (Oscillation Monitoring)", "मासिक / द्वि-मासिक", "Az/Ay >0.15g ध्यान, >0.20g तत्काल"],
+      ["TRC (Track Recording Car)", "A/B रूट: 3–4 माह", "TGI, UN, AL, TW, GA, XL पीक्स"],
+      ["USFD Testing", "GMT अनुसार नियमित", "IMR / IMRW / OBS / DFWO"],
+      ["LWR / SEJ & Patrolling", "पाक्षिक + तापमान अलर्ट", "ΔT ≥ +20°C (Hot) / ≤ -20°C (Cold)"],
+      ["TRT / TTM / Monsoon", "ब्लॉक व मानसून अनुसार", "प्रगति, SR, HFL/DL व वॉचमैन"]
+    ];
+
+    var inspActiveType = "push_trolley";
+    var inspChecks = {};
+    var inspDefects = [];
+    var inspRecords = [];
+    var diaryEntries = [];
+    var diarySelTags = new Set(["Geometry", "Fittings"]);
+
+    function inspLoadData() {
+      try { inspRecords = JSON.parse(localStorage.getItem(INSP_LS_KEY) || "[]"); if (!Array.isArray(inspRecords)) inspRecords = []; } catch { inspRecords = []; }
+      try { diaryEntries = JSON.parse(localStorage.getItem(DIARY_LS_KEY) || "[]"); if (!Array.isArray(diaryEntries)) diaryEntries = []; } catch { diaryEntries = []; }
+    }
+    function inspSaveData() {
+      try { localStorage.setItem(INSP_LS_KEY, JSON.stringify(inspRecords)); } catch {}
+      try { localStorage.setItem(DIARY_LS_KEY, JSON.stringify(diaryEntries)); } catch {}
+      updateInspGlobalBadges();
+    }
+    function inspTypeById(id) { return INSP_TYPES.find(t => t.id === id) || INSP_TYPES[0]; }
+    function updateInspGlobalBadges() {
+      const irList = Array.isArray(inspRecords) ? inspRecords : []; const drList = Array.isArray(diaryEntries) ? diaryEntries : [];
+      const openDef = irList.reduce((s, r) => s + (r.closed ? 0 : (r.defectCount || 0)), 0);
+      const navCnt = document.getElementById("nav-insp-count");
+      if (navCnt) navCnt.textContent = String(irList.length);
+      const regCnt = document.getElementById("insp-reg-cnt");
+      if (regCnt) regCnt.textContent = String(irList.length);
+      const dCnt = document.getElementById("diary-saved-cnt");
+      if (dCnt) dCnt.textContent = String(drList.length);
+      const hero = document.getElementById("insp-hero-stats");
+      if (hero) {
+        hero.innerHTML = `
+          <span style="padding:5px 10px;border-radius:9px;background:rgba(255,255,255,0.16);font-size:11.5px;font-weight:800;">📋 ${irList.length} इंस्पेक्शन</span>
+          <span style="padding:5px 10px;border-radius:9px;background:${openDef ? "#dc2626" : "#16a34a"};font-size:11.5px;font-weight:800;">🔴 ${openDef} Open दोष</span>
+          <span style="padding:5px 10px;border-radius:9px;background:#f59e0b;color:#0b2d56;font-size:11.5px;font-weight:800;">📒 ${drList.length} डायरी</span>`;
+      }
+      const dashSt = document.getElementById("dash-insp-stats");
+      if (dashSt) dashSt.textContent = `${irList.length} इंस्पेक्शन • ${openDef} Open दोष • ${drList.length} डायरी`;
+    }
+
+    function inspSwitchSub(sub) {
+      document.querySelectorAll("[data-insp-sub]").forEach(b => b.classList.toggle("active", b.dataset.inspSub === sub));
+      document.getElementById("insp-sub-new").classList.toggle("hidden", sub !== "new");
+      document.getElementById("insp-sub-diary").classList.toggle("hidden", sub !== "diary");
+      document.getElementById("insp-sub-reg").classList.toggle("hidden", sub !== "reg");
+      if (sub === "diary") renderDiaryList();
+      if (sub === "reg") renderInspRegister();
+    }
+
+    function renderInspTypeGrid() {
+      const mount = document.getElementById("insp-type-grid");
+      if (!mount) return;
+      mount.innerHTML = INSP_TYPES.map(t => {
+        const act = t.id === inspActiveType ? " active" : "";
+        return `<button type="button" class="te-insp-type-btn${act}" data-it="${t.id}">
+          <span class="tt-lbl">${t.icon} ${escHtml(t.label)}</span>
+          <span class="tt-sub">${escHtml(t.sub)}</span>
+        </button>`;
+      }).join("");
+      mount.querySelectorAll("[data-it]").forEach(b => {
+        b.onclick = () => {
+          inspActiveType = b.dataset.it;
+          inspChecks = {};
+          inspTypeById(inspActiveType).checks.forEach((_, i) => { inspChecks[i] = "ok"; });
+          renderInspTypeGrid();
+          renderInspSpecialBox();
+          renderInspChecklist();
+          updateInspFormHead();
+        };
+      });
+    }
+
+    function updateInspFormHead() {
+      const t = inspTypeById(inspActiveType);
+      const ft = document.getElementById("insp-form-title");
+      if (ft) ft.textContent = `2. ${t.icon} ${t.label} (${t.sub}) — बुनियादी विवरण`;
+      const fb = document.getElementById("insp-freq-badge");
+      if (fb) fb.textContent = `आवृत्ति: ${t.freq}`;
+      const rl = document.getElementById("insp-ref-lbl");
+      if (rl) rl.textContent = t.refLabel;
+      updateInspLiveBadges();
+    }
+
+    function updateInspLiveBadges() {
+      const box = document.getElementById("insp-live-badges");
+      if (!box) return;
+      const vals = Object.values(inspChecks);
+      const ok = vals.filter(v => v === "ok").length;
+      const wt = vals.filter(v => v === "watch").length;
+      const df = vals.filter(v => v === "defect").length;
+      const rowDf = inspDefects.filter(d => (d.note || d.km || "").trim()).length;
+      box.innerHTML = `
+        <span class="te-insp-pill" style="background:#dcfce7;color:#166534;">✓ ठीक: ${ok}</span>
+        <span class="te-insp-pill" style="background:#fef3c7;color:#92400e;">⚠ ध्यान दें: ${wt}</span>
+        <span class="te-insp-pill" style="background:#fee2e2;color:#991b1b;">🔴 दोष: ${df + rowDf}</span>`;
+    }
+
+    function renderInspSpecialBox() {
+      const box = document.getElementById("insp-special-box");
+      if (!box) return;
+      const t = inspTypeById(inspActiveType);
+      if (t.special === "oms") {
+        box.innerHTML = `<div style="padding:10px;border-radius:10px;background:#fff7ed;border:1.5px solid #fdba74;margin-top:4px;">
+          <div style="font-size:11.5px;font-weight:900;color:#9a3412;margin-bottom:6px;">📊 OMS विशिष्ट माप (Az / Ay Peaks &amp; Riding Index)</div>
+          <div class="te-insp-fgrid">
+            <div><label class="te-insp-lbl">Riding Index (RI)</label><input id="isp-oms-ri" type="text" placeholder="उदा. 2.45" class="te-insp-inp"/></div>
+            <div><label class="te-insp-lbl">Az Peaks (>0.15g संख्या)</label><input id="isp-oms-az" type="number" min="0" placeholder="0" class="te-insp-inp"/></div>
+            <div><label class="te-insp-lbl">Ay Peaks (>0.15g संख्या)</label><input id="isp-oms-ay" type="number" min="0" placeholder="0" class="te-insp-inp"/></div>
+            <div><label class="te-insp-lbl">Urgent Peaks (>0.20g)</label><input id="isp-oms-urg" type="number" min="0" placeholder="0" class="te-insp-inp"/></div>
+          </div>
+        </div>`;
+      } else if (t.special === "trc") {
+        box.innerHTML = `<div style="padding:10px;border-radius:10px;background:#f5f3ff;border:1.5px solid #c4b5fd;margin-top:4px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <span style="font-size:11.5px;font-weight:900;color:#5b21b6;">📈 TRC TGI स्कोर एवं पीक गणना</span>
+            <span id="isp-trc-badge" class="te-insp-pill" style="background:#e2e8f0;color:#334155;">TGI दर्ज करें</span>
+          </div>
+          <div class="te-insp-fgrid" style="grid-template-columns:repeat(auto-fit,minmax(105px,1fr));">
+            <div><label class="te-insp-lbl">TGI Score</label><input id="isp-trc-tgi" type="number" step="0.1" placeholder="82" class="te-insp-inp"/></div>
+            <div><label class="te-insp-lbl">UN Peaks</label><input id="isp-trc-un" type="number" min="0" placeholder="0" class="te-insp-inp"/></div>
+            <div><label class="te-insp-lbl">AL Peaks</label><input id="isp-trc-al" type="number" min="0" placeholder="0" class="te-insp-inp"/></div>
+            <div><label class="te-insp-lbl">TW Peaks</label><input id="isp-trc-tw" type="number" min="0" placeholder="0" class="te-insp-inp"/></div>
+            <div><label class="te-insp-lbl">GA / XL Peaks</label><input id="isp-trc-ga" type="number" min="0" placeholder="0" class="te-insp-inp"/></div>
+          </div>
+        </div>`;
+        const tgiInp = document.getElementById("isp-trc-tgi");
+        if (tgiInp) tgiInp.oninput = () => {
+          const v = parseFloat(tgiInp.value);
+          const b = document.getElementById("isp-trc-badge");
+          if (!b) return;
+          if (isNaN(v)) { b.textContent = "TGI दर्ज करें"; b.style.background = "#e2e8f0"; b.style.color = "#334155"; }
+          else if (v >= 80) { b.textContent = `✓ Good (${v})`; b.style.background = "#dcfce7"; b.style.color = "#166534"; }
+          else if (v >= 65) { b.textContent = `⚠ Fair (${v})`; b.style.background = "#fef3c7"; b.style.color = "#92400e"; }
+          else { b.textContent = `🔴 Poor (${v})`; b.style.background = "#fee2e2"; b.style.color = "#991b1b"; }
+        };
+      } else if (t.special === "trt") {
+        box.innerHTML = `<div style="padding:10px;border-radius:10px;background:#fffbeb;border:1.5px solid #fcd34d;margin-top:4px;">
+          <div style="font-size:11.5px;font-weight:900;color:#92400e;margin-bottom:6px;">🛠 TRT ब्लॉक एवं प्रगति विवरण</div>
+          <div class="te-insp-fgrid">
+            <div><label class="te-insp-lbl">लेइंग प्रगति (m / स्लीपर)</label><input id="isp-trt-prog" type="text" placeholder="उदा. 420m / 700 PSC" class="te-insp-inp"/></div>
+            <div><label class="te-insp-lbl">वास्तविक ब्लॉक (मिनट)</label><input id="isp-trt-blk" type="number" placeholder="180" class="te-insp-inp"/></div>
+            <div><label class="te-insp-lbl">गति प्रतिबंध (SR kmph)</label><input id="isp-trt-sr" type="text" placeholder="20 kmph → 30 kmph" class="te-insp-inp"/></div>
+            <div><label class="te-insp-lbl">रेल / स्लीपर प्रकार</label><input id="isp-trt-rail" type="text" placeholder="60 Kg / PSC M+7" class="te-insp-inp"/></div>
+          </div>
+        </div>`;
+      } else if (t.special === "usfd") {
+        box.innerHTML = `<div style="padding:10px;border-radius:10px;background:#fff1f2;border:1.5px solid #fda4af;margin-top:4px;">
+          <div style="font-size:11.5px;font-weight:900;color:#9f1239;margin-bottom:6px;">🔬 USFD दोष संख्या (Flaw Summary)</div>
+          <div class="te-insp-fgrid">
+            <div><label class="te-insp-lbl">IMR (Immediate Removal)</label><input id="isp-usfd-imr" type="number" min="0" placeholder="0" class="te-insp-inp"/></div>
+            <div><label class="te-insp-lbl">IMRW (Weld IMR)</label><input id="isp-usfd-imrw" type="number" min="0" placeholder="0" class="te-insp-inp"/></div>
+            <div><label class="te-insp-lbl">OBS (Observation)</label><input id="isp-usfd-obs" type="number" min="0" placeholder="0" class="te-insp-inp"/></div>
+            <div><label class="te-insp-lbl">DFWO</label><input id="isp-usfd-dfwo" type="number" min="0" placeholder="0" class="te-insp-inp"/></div>
+          </div>
+        </div>`;
+      } else if (t.special === "lwr") {
+        box.innerHTML = `<div style="padding:10px;border-radius:10px;background:#fef2f2;border:1.5px solid #fca5a5;margin-top:4px;">
+          <div style="font-size:11.5px;font-weight:900;color:#991b1b;margin-bottom:6px;">🌡 LWR / SEJ तापमान (ΔT = tr − td) ऑटो पेट्रोल अलर्ट</div>
+          <div class="te-insp-fgrid">
+            <div><label class="te-insp-lbl">रेल तापमान tr (°C)</label><input id="isp-lwr-tr" type="number" step="0.5" placeholder="उदा. 54" class="te-insp-inp"/></div>
+            <div><label class="te-insp-lbl">डिस्ट्रेसिंग तापमान td (°C)</label><input id="isp-lwr-td" type="number" step="0.5" placeholder="उदा. 32" class="te-insp-inp"/></div>
+            <div><label class="te-insp-lbl">SEJ Gap LH / RH (mm)</label><input id="isp-lwr-gap" type="text" placeholder="उदा. 35 / 38" class="te-insp-inp"/></div>
+            <div><label class="te-insp-lbl">क्रीप (mm)</label><input id="isp-lwr-creep" type="text" placeholder="उदा. +4 / -2" class="te-insp-inp"/></div>
+          </div>
+          <div id="isp-lwr-alert" class="te-insp-alert" style="margin-top:7px;">tr व td भरें → ΔT व पेट्रोलिंग अलर्ट यहाँ दिखेगा।</div>
+        </div>`;
+        const calcDt = () => {
+          const tr = parseFloat(document.getElementById("isp-lwr-tr")?.value);
+          const td = parseFloat(document.getElementById("isp-lwr-td")?.value);
+          const al = document.getElementById("isp-lwr-alert");
+          if (!al) return;
+          if (isNaN(tr) || isNaN(td)) { al.className = "te-insp-alert"; al.textContent = "tr व td भरें → ΔT व पेट्रोलिंग अलर्ट यहाँ दिखेगा।"; return; }
+          const dt = +(tr - td).toFixed(1);
+          if (dt >= 25) { al.className = "te-insp-alert bad"; al.textContent = `🚨 ΔT = +${dt}°C — गंभीर बकलिंग ख़तरा! तत्काल Hot Weather Patrolling व गति जांच करें।`; }
+          else if (dt >= 20) { al.className = "te-insp-alert warn"; al.textContent = `⚠ ΔT = +${dt}°C — Hot Weather Patrolling लागू (IRPWM नियम)।`; }
+          else if (dt <= -20) { al.className = "te-insp-alert warn"; al.textContent = `❄ ΔT = ${dt}°C — Cold Weather Patrolling लागू (फ्रैक्चर निगरानी)।`; }
+          else { al.className = "te-insp-alert"; al.textContent = `✓ ΔT = ${dt >= 0 ? "+" : ""}${dt}°C — सामान्य सुरक्षित तापमान सीमा में।`; }
+        };
+        document.getElementById("isp-lwr-tr")?.addEventListener("input", calcDt);
+        document.getElementById("isp-lwr-td")?.addEventListener("input", calcDt);
+      } else {
+        box.innerHTML = "";
+      }
+    }
+
+    function readInspSpecialData() {
+      const ids = ["isp-oms-ri","isp-oms-az","isp-oms-ay","isp-oms-urg","isp-trc-tgi","isp-trc-un","isp-trc-al","isp-trc-tw","isp-trc-ga","isp-trt-prog","isp-trt-blk","isp-trt-sr","isp-trt-rail","isp-usfd-imr","isp-usfd-imrw","isp-usfd-obs","isp-usfd-dfwo","isp-lwr-tr","isp-lwr-td","isp-lwr-gap","isp-lwr-creep"];
+      const out = {};
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && String(el.value || "").trim()) out[id.replace("isp-", "")] = el.value.trim();
+      });
+      return out;
+    }
+
+    function renderInspChecklist() {
+      const mount = document.getElementById("insp-checklist-mount");
+      if (!mount) return;
+      const t = inspTypeById(inspActiveType);
+      mount.innerHTML = t.checks.map(([hiLbl], i) => {
+        const st = inspChecks[i] || "ok";
+        return `<div class="te-chk-row st-${st}" data-chk-idx="${i}">
+          <span class="te-chk-txt">${i + 1}. ${escHtml(hiLbl)}</span>
+          <div class="te-chk-btns">
+            <button type="button" class="te-chk-b ok${st==="ok"?" on":""}" data-cs="ok">✓ ठीक</button>
+            <button type="button" class="te-chk-b watch${st==="watch"?" on":""}" data-cs="watch">⚠ ध्यान</button>
+            <button type="button" class="te-chk-b defect${st==="defect"?" on":""}" data-cs="defect">🔴 दोष</button>
+          </div>
+        </div>`;
+      }).join("");
+      mount.querySelectorAll("[data-chk-idx]").forEach(row => {
+        const idx = parseInt(row.dataset.chkIdx, 10);
+        row.querySelectorAll("[data-cs]").forEach(btn => {
+          btn.onclick = () => { inspChecks[idx] = btn.dataset.cs; renderInspChecklist(); updateInspLiveBadges(); };
+        });
+      });
+    }
+
+    function renderInspDefectRows() {
+      const mount = document.getElementById("insp-defects-mount");
+      if (!mount) return;
+      if (!inspDefects.length) {
+        mount.innerHTML = `<div style="padding:9px;border-radius:8px;background:#f8fafc;border:1px dashed #cbd5e1;font-size:11.5px;color:#64748b;">कोई अतिरिक्त दोष स्पॉट नहीं जोड़ा गया है। नया दोष या लोकेशन नोट जोड़ने के लिए ऊपर <strong>"+ नया दोष / नोट जोड़ें"</strong> दबाएँ।</div>`;
+        updateInspLiveBadges();
+        return;
+      }
+      mount.innerHTML = inspDefects.map((d, i) => `
+        <div class="te-insp-def-row" data-di="${i}">
+          <div><label class="te-insp-lbl">KM / Mast</label><input class="te-insp-inp" data-df="km" value="${escHtml(d.km||"")}" placeholder="1482/400"/></div>
+          <div><label class="te-insp-lbl">दोष / अवलोकन विवरण</label><input class="te-insp-inp" data-df="note" value="${escHtml(d.note||"")}" placeholder="उदा. 4 ERC missing, mud pumping"/></div>
+          <div><label class="te-insp-lbl">प्राथमिकता</label>
+            <select class="te-insp-inp" data-df="prio">
+              <option value="Routine"${d.prio==="Routine"?" selected":""}>Routine</option>
+              <option value="High"${d.prio==="High"?" selected":""}>High</option>
+              <option value="Urgent"${d.prio==="Urgent"?" selected":""}>Urgent</option>
+            </select>
+          </div>
+          <div><label class="te-insp-lbl">ज़िम्मेदार</label><input class="te-insp-inp" data-df="owner" value="${escHtml(d.owner||"")}" placeholder="JE/Gang"/></div>
+          <div><label class="te-insp-lbl">टारगेट डेट</label><input class="te-insp-inp" type="date" data-df="due" value="${escHtml(d.due||"")}"/></div>
+          <div><label class="te-insp-lbl">स्टेटस</label>
+            <select class="te-insp-inp" data-df="status">
+              <option value="Open"${d.status==="Open"?" selected":""}>Open</option>
+              <option value="In Progress"${d.status==="In Progress"?" selected":""}>Progress</option>
+              <option value="Closed"${d.status==="Closed"?" selected":""}>Closed</option>
+            </select>
+          </div>
+          <button type="button" data-ddel="${i}" title="हटाएँ" style="height:33px;border-radius:7px;border:none;background:#fee2e2;color:#b91c1c;font-weight:900;cursor:pointer;">✕</button>
+        </div>`).join("");
+      mount.querySelectorAll("[data-di]").forEach(row => {
+        const idx = parseInt(row.dataset.di, 10);
+        row.querySelectorAll("[data-df]").forEach(el => {
+          el.oninput = () => { inspDefects[idx][el.dataset.df] = el.value; updateInspLiveBadges(); };
+          el.onchange = el.oninput;
+        });
+      });
+      mount.querySelectorAll("[data-ddel]").forEach(b => {
+        b.onclick = () => { inspDefects.splice(parseInt(b.dataset.ddel, 10), 1); renderInspDefectRows(); };
+      });
+      updateInspLiveBadges();
+    }
+
+    function collectInspFormRecord() {
+      const t = inspTypeById(inspActiveType);
+      const checks = t.checks.map(([hi, en], i) => ({ hi, en, status: inspChecks[i] || "ok" }));
+      const chkDef = checks.filter(c => c.status === "defect").length;
+      const cleanDefs = inspDefects.filter(d => (d.note || d.km || "").trim());
+      const openRowDefs = cleanDefs.filter(d => d.status !== "Closed").length;
+      const date = document.getElementById("insp-date")?.value || todayIso();
+      return {
+        id: "INSP-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+        typeId: t.id,
+        typeLabel: t.label,
+        typePdf: t.pdf,
+        typeIcon: t.icon,
+        date,
+        time: document.getElementById("insp-time")?.value.trim() || "",
+        station: document.getElementById("insp-station")?.value || "ALL",
+        line: document.getElementById("insp-line")?.value || "UP",
+        kmFrom: document.getElementById("insp-km-from")?.value.trim() || "",
+        kmTo: document.getElementById("insp-km-to")?.value.trim() || "",
+        by: document.getElementById("insp-by")?.value.trim() || "",
+        desig: document.getElementById("insp-desig")?.value || "",
+        withStaff: document.getElementById("insp-with")?.value.trim() || "",
+        ref: document.getElementById("insp-ref")?.value.trim() || "",
+        weather: document.getElementById("insp-weather")?.value || "",
+        overall: document.getElementById("insp-overall")?.value || "Satisfactory",
+        remarks: document.getElementById("insp-remarks")?.value.trim() || "",
+        special: readInspSpecialData(),
+        checks,
+        defects: cleanDefs,
+        okCount: checks.filter(c => c.status === "ok").length,
+        watchCount: checks.filter(c => c.status === "watch").length,
+        defectCount: chkDef + openRowDefs,
+        closed: (chkDef + openRowDefs) === 0,
+        createdAt: new Date().toISOString()
+      };
+    }
+
+    function buildInspPdfBytes(rec) {
+      return buildGenericPdfDoc(({ stroke, rect, fillRect, text, drawCrest, A4W, A4H }) => {
+        const X0 = 24, W = A4W - 48; let y = A4H - 26;
+        fillRect(X0, y - 36, W, 40, 0.04, 0.18, 0.34);
+        fillRect(X0, y - 36, W, 2.5, 0.96, 0.62, 0.04);
+        drawCrest(X0 + 4, y - 24, 15);
+        text(`TMS ADEN/TKD  -  ${(rec.typePdf || "INSPECTION REPORT").toUpperCase()}`, X0, y - 16, W, 16, { bold: true, size: 11, align: "center", rgb: [1, 1, 1] });
+        text(`Northern Railway  |  DLI Division  |  MTJ-OKA Section  |  Date: ${rec.date || "-"}`, X0, y - 32, W, 12, { size: 7.5, align: "center", rgb: [0.85, 0.92, 1] });
+        y -= 48;
+
+        const metaRows = [
+          ["Date", rec.date || "-", "Time", rec.time || "-", "Station / Zone", rec.station || "-"],
+          ["Line", rec.line || "-", "KM From", rec.kmFrom || "-", "KM To", rec.kmTo || "-"],
+          ["Inspector", `${rec.by || "-"} (${rec.desig || ""})`, "Accompanied", rec.withStaff || "-", "Weather", rec.weather || "-"],
+          ["Train/Block/Ref", rec.ref || "-", "Overall", rec.overall || "-", "Counts", `OK:${rec.okCount} Watch:${rec.watchCount} Def:${rec.defectCount}`]
+        ];
+        const cw = [W*0.13, W*0.20, W*0.12, W*0.21, W*0.13, W*0.21];
+        metaRows.forEach(mr => {
+          y -= 15; let cx = X0;
+          for (let i = 0; i < 6; i++) {
+            const isLbl = i % 2 === 0;
+            if (isLbl) fillRect(cx, y, cw[i], 15, 0.92, 0.95, 0.99);
+            stroke(0.4, 0.35, 0.44, 0.55); rect(cx, y, cw[i], 15);
+            text(mr[i], cx, y, cw[i], 15, { bold: isLbl, size: 6.7, pad: 3, rgb: isLbl ? [0.06, 0.23, 0.43] : [0.08, 0.11, 0.16] });
+            cx += cw[i];
+          }
+        });
+
+        const spEntries = Object.entries(rec.special || {});
+        if (spEntries.length) {
+          y -= 20;
+          fillRect(X0, y, W, 14, 0.99, 0.96, 0.88); stroke(0.4, 0.85, 0.55, 0.12); rect(X0, y, W, 14);
+          text("SPECIAL METRICS: " + spEntries.map(([k, v]) => `${k.toUpperCase()}=${v}`).join("  |  "), X0, y, W, 14, { bold: true, size: 6.8, pad: 4, rgb: [0.55, 0.25, 0.04] });
+        }
+
+        // Checklist table
+        y -= 20;
+        fillRect(X0, y, W, 14, 0.06, 0.23, 0.43);
+        text("CHECKLIST ITEMS", X0, y, W * 0.78, 14, { bold: true, size: 7.2, pad: 5, rgb: [1, 1, 1] });
+        text("STATUS", X0 + W * 0.78, y, W * 0.22, 14, { bold: true, size: 7.2, align: "center", rgb: [1, 1, 1] });
+        (rec.checks || []).forEach((c, i) => {
+          y -= 13.5;
+          const stBg = c.status === "defect" ? [0.99, 0.90, 0.90] : (c.status === "watch" ? [1.0, 0.96, 0.84] : [0.93, 0.99, 0.95]);
+          const stFg = c.status === "defect" ? [0.75, 0.1, 0.1] : (c.status === "watch" ? [0.71, 0.33, 0.04] : [0.08, 0.48, 0.22]);
+          const stTxt = c.status === "defect" ? "DEFECT" : (c.status === "watch" ? "WATCH" : "OK");
+          fillRect(X0 + W * 0.78, y, W * 0.22, 13.5, stBg[0], stBg[1], stBg[2]);
+          stroke(0.35, 0.45, 0.5, 0.58); rect(X0, y, W * 0.78, 13.5); rect(X0 + W * 0.78, y, W * 0.22, 13.5);
+          text(`${i + 1}. ${c.en || c.hi}`, X0, y, W * 0.78, 13.5, { size: 6.9, pad: 4 });
+          text(stTxt, X0 + W * 0.78, y, W * 0.22, 13.5, { bold: true, size: 6.8, align: "center", rgb: stFg });
+        });
+
+        // Defects table
+        y -= 22;
+        fillRect(X0, y, W, 14, 0.60, 0.11, 0.11);
+        text(`DEFECTS & OBSERVATIONS (${(rec.defects || []).length})`, X0, y, W, 14, { bold: true, size: 7.2, pad: 5, rgb: [1, 1, 1] });
+        const dw = [W*0.13, W*0.41, W*0.11, W*0.13, W*0.12, W*0.10];
+        const dh = ["KM/Mast", "Observation", "Priority", "Owner", "Target", "Status"];
+        y -= 13; let dx = X0;
+        dh.forEach((h, i) => { fillRect(dx, y, dw[i], 13, 0.96, 0.93, 0.93); stroke(0.35); rect(dx, y, dw[i], 13); text(h, dx, y, dw[i], 13, { bold: true, size: 6.5, align: "center" }); dx += dw[i]; });
+        const dList = (rec.defects && rec.defects.length) ? rec.defects : [{ km: "-", note: "No specific spot defect recorded.", prio: "-", owner: "-", due: "-", status: "-" }];
+        dList.slice(0, 12).forEach(d => {
+          y -= 14; dx = X0;
+          [d.km||"-", d.note||"-", d.prio||"-", d.owner||"-", d.due||"-", d.status||"-"].forEach((val, i) => {
+            stroke(0.35); rect(dx, y, dw[i], 14);
+            text(String(val), dx, y, dw[i], 14, { size: 6.5, pad: 3, align: i >= 2 ? "center" : "left", rgb: d.prio === "Urgent" && i === 2 ? [0.75, 0.1, 0.1] : null });
+            dx += dw[i];
+          });
+        });
+
+        // Remarks
+        y -= 18;
+        text("GENERAL REMARKS / DIARY SUMMARY:", X0, y, W, 12, { bold: true, size: 7.0, rgb: [0.06, 0.23, 0.43] });
+        y -= 42;
+        fillRect(X0, y, W, 40, 0.97, 0.98, 0.99); stroke(0.4); rect(X0, y, W, 40);
+        text(rec.remarks || "Satisfactory / Routine inspection.", X0 + 2, y + 2, W - 4, 36, { size: 7.2, pad: 4 });
+
+        // Signature footer
+        y -= 52;
+        text("Signature of JE / SSE / Keyman", X0, y, W * 0.4, 12, { bold: true, size: 7.0 });
+        text("Signature of ADEN / Inspecting Officer", X0 + W * 0.6, y, W * 0.4, 12, { bold: true, size: 7.0, align: "right" });
+        stroke(0.5); rect(X0, 26, W, 0.4);
+        text("TMS ADEN/TKD  |  DLI / NR  |  Generated Offline", X0, 14, W, 11, { size: 6.2, align: "center", rgb: [0.35, 0.42, 0.5] });
+      }, [rec], { colorMode: state.colorMode || "color" });
+    }
+
+    function renderDiaryGuideAndTags() {
+      const g = document.getElementById("diary-guide-grid");
+      if (g) {
+        g.innerHTML = DIARY_GUIDE_CARDS.map((c, i) => {
+          const cols = ["#0f3a6e","#047857","#1d4ed8","#5b21b6","#b45309","#9a3412","#be123c","#0e7490"];
+          return `<div class="te-diary-guide-card" style="border-top:3.5px solid ${cols[i%cols.length]};">
+            <h4>${c.title}</h4>
+            <ul>${c.items.map(it => `<li>${it}</li>`).join("")}</ul>
+          </div>`;
+        }).join("");
+      }
+      const tb = document.getElementById("diary-tags-bar");
+      if (tb) {
+        tb.innerHTML = DIARY_TAGS.map(tg => `<button type="button" class="te-diary-tag${diarySelTags.has(tg)?" on":""}" data-dtag="${tg}">${tg}</button>`).join("");
+        tb.querySelectorAll("[data-dtag]").forEach(b => {
+          b.onclick = () => {
+            const tg = b.dataset.dtag;
+            if (diarySelTags.has(tg)) diarySelTags.delete(tg); else diarySelTags.add(tg);
+            renderDiaryGuideAndTags();
+          };
+        });
+      }
+    }
+
+    function renderDiaryList() {
+      const mount = document.getElementById("diary-list-mount");
+      if (!mount) return;
+      const q = (document.getElementById("diary-search")?.value || "").trim().toLowerCase();
+      const filtered = diaryEntries.filter(e => !q || `${e.date} ${e.km} ${e.staff} ${e.notes} ${e.action} ${(e.tags||[]).join(" ")}`.toLowerCase().includes(q));
+      const c = document.getElementById("diary-saved-cnt"); if (c) c.textContent = String(diaryEntries.length);
+      if (!filtered.length) {
+        mount.innerHTML = `<div style="padding:12px;border-radius:10px;background:#f8fafc;border:1px dashed #cbd5e1;font-size:12px;color:#64748b;">अभी कोई डेली डायरी प्रविष्टि सेव नहीं है। ऊपर से अपनी पहली डेली नोट एंट्री सेव करें!</div>`;
+        return;
+      }
+      mount.innerHTML = filtered.map(e => `
+        <div class="te-insp-rec-card" style="border-left:4px solid #0e7490;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;">
+            <div><strong>📅 ${escHtml(e.date)}</strong> — <span style="color:#0b2d56;font-weight:800;">${escHtml(e.km || "Section Note")}</span> ${e.temp ? `<span class="te-insp-pill" style="background:#fff7ed;color:#9a3412;">🌡 ${escHtml(e.temp)}°C</span>` : ""}</div>
+            <div style="display:flex;gap:5px;">
+              <button type="button" data-diary-del="${escHtml(e.id)}" style="padding:4px 8px;border-radius:6px;border:none;background:#fee2e2;color:#b91c1c;font-size:11px;font-weight:800;cursor:pointer;">🗑 हटाएँ</button>
+            </div>
+          </div>
+          ${e.staff ? `<div style="font-size:11px;color:#475569;"><strong>स्टाफ / मौसम:</strong> ${escHtml(e.staff)}</div>` : ""}
+          <div style="display:flex;flex-wrap:wrap;gap:4px;">${(e.tags||[]).map(t => `<span class="te-mini-chip">${escHtml(t)}</span>`).join("")}</div>
+          <div style="font-size:11.8px;white-space:pre-wrap;color:#0f172a;background:#f8fafc;padding:7px 9px;border-radius:8px;border:1px solid #e2e8f0;">${escHtml(e.notes || "")}</div>
+          ${e.action ? `<div style="font-size:11px;color:#166534;"><strong>✓ कार्रवाई:</strong> ${escHtml(e.action)}</div>` : ""}
+          ${e.next ? `<div style="font-size:11px;color:#1d4ed8;"><strong>➡ कल की योजना:</strong> ${escHtml(e.next)}</div>` : ""}
+        </div>`).join("");
+      mount.querySelectorAll("[data-diary-del]").forEach(b => {
+        b.onclick = () => {
+          diaryEntries = diaryEntries.filter(x => x.id !== b.dataset.diaryDel);
+          inspSaveData(); renderDiaryList(); showToast("डायरी एंट्री हटाई गई");
+        };
+      });
+    }
+
+    function buildDiaryPdfBytes(entries) {
+      const list = entries.slice(0, 12);
+      return buildGenericPdfDoc(({ stroke, rect, fillRect, text, drawCrest, A4W, A4H }) => {
+        const X0 = 24, W = A4W - 48; let y = A4H - 26;
+        fillRect(X0, y - 34, W, 38, 0.04, 0.18, 0.34);
+        fillRect(X0, y - 34, W, 2.5, 0.96, 0.62, 0.04);
+        drawCrest(X0 + 4, y - 22, 14.5);
+        text("TMS ADEN/TKD  -  DAILY P-WAY NOTE DIARY", X0, y - 16, W, 16, { bold: true, size: 11.5, align: "center", rgb: [1,1,1] });
+        text(`Total Entries: ${list.length}  |  Generated: ${todayIso()}  |  DLI / NR`, X0, y - 30, W, 12, { size: 7.2, align: "center", rgb: [0.85,0.92,1] });
+        y -= 44;
+        list.forEach(e => {
+          if (y < 70) return;
+          const h = 48; y -= h + 6;
+          fillRect(X0, y, W, h, 0.98, 0.99, 1); stroke(0.45); rect(X0, y, W, h);
+          fillRect(X0, y + h - 13, W, 13, 0.91, 0.95, 0.99);
+          text(`${e.date || "-"}  |  ${e.km || "-"}  |  Temp: ${e.temp || "-"} C  |  Tags: ${(e.tags||[]).join(", ")}`, X0 + 2, y + h - 13, W - 4, 13, { bold: true, size: 6.7, pad: 3, rgb: [0.06,0.23,0.43] });
+          text((e.notes || "").slice(0, 200), X0 + 2, y + 14, W - 4, 20, { size: 6.8, pad: 3 });
+          text(`Action: ${e.action || "-"}  |  Next: ${e.next || "-"}`, X0 + 2, y + 1, W - 4, 12, { size: 6.4, pad: 3, rgb: [0.1,0.4,0.2] });
+        });
+      }, list, { colorMode: "color" });
+    }
+
+    function renderInspRegister() {
+      const kpi = document.getElementById("insp-reg-kpis");
+      const openCnt = inspRecords.filter(r => !r.closed && (r.defectCount || 0) > 0).length;
+      const closedCnt = inspRecords.length - openCnt;
+      const ym = todayIso().slice(0, 7);
+      const thisMo = inspRecords.filter(r => (r.date || "").startsWith(ym)).length;
+      const defSum = inspRecords.reduce((s, r) => s + (r.closed ? 0 : (r.defectCount || 0)), 0);
+      if (kpi) {
+        const items = [
+          { n: inspRecords.length, l: "कुल इंस्पेक्शन", c: "#0f3a6e", bg: "#eff6ff" },
+          { n: thisMo,             l: "इस महीने",      c: "#0e7490", bg: "#ecfeff" },
+          { n: defSum,             l: "Open लाल दोष",  c: "#dc2626", bg: "#fef2f2" },
+          { n: closedCnt,          l: "Closed / Clear", c: "#16a34a", bg: "#f0fdf4" },
+          { n: diaryEntries.length, l: "डेली डायरी नोट्स", c: "#b45309", bg: "#fffbeb" },
+          { n: INSP_TYPES.length,  l: "इंस्पेक्शन प्रकार", c: "#5b21b6", bg: "#f5f3ff" }
+        ];
+        kpi.innerHTML = items.map(x => `<div class="te-kpi-card" style="border-top:4px solid ${x.c};background:${x.bg};cursor:default;"><div class="te-kpi-num" style="color:${x.c};">${x.n}</div><div class="te-kpi-lbl">${x.l}</div></div>`).join("");
+      }
+
+      // Low -> High SVG bar chart of saved inspections by type
+      const chart = document.getElementById("insp-type-chart");
+      if (chart) {
+        const counts = {};
+        inspRecords.forEach(r => { counts[r.typeId] = (counts[r.typeId] || 0) + 1; });
+        const shortMap = { push_trolley:"Push", on_foot:"OnFoot", foot_plate:"DayFP", night_fp:"NightFP", rear_window:"RearWin", oms:"OMS", trt:"TRT", trc:"TRC", usfd:"USFD", lwr_sej:"LWR/SEJ", ttm:"TTM", monsoon:"Monsoon", officer:"Officer" };
+        const entries = INSP_TYPES.map(t => [shortMap[t.id] || t.id, counts[t.id] || 0]).sort((a, b) => a[1] - b[1]);
+        if (typeof buildDashSvgBarChart === "function") {
+          chart.innerHTML = buildDashSvgBarChart(entries, "#1d4ed8", { multiColor: true, keepZero: true, aria: "Inspection counts by type Low to High" });
+        }
+      }
+
+      // Populate filter dropdown once
+      const fType = document.getElementById("insp-flt-type");
+      if (fType && fType.options.length <= 1) {
+        INSP_TYPES.forEach(t => {
+          const o = document.createElement("option");
+          o.value = t.id; o.textContent = `${t.icon} ${t.label} (${t.sub})`;
+          fType.appendChild(o);
+        });
+      }
+
+      const ftVal = fType?.value || "ALL";
+      const fsVal = document.getElementById("insp-flt-st")?.value || "ALL";
+      const fstVal = document.getElementById("insp-flt-status")?.value || "ALL";
+      const fq = (document.getElementById("insp-flt-q")?.value || "").trim().toLowerCase();
+      const filtered = inspRecords.filter(r => {
+        if (ftVal !== "ALL" && r.typeId !== ftVal) return false;
+        if (fsVal !== "ALL" && r.station !== fsVal) return false;
+        if (fstVal === "OPEN" && (r.closed || !(r.defectCount > 0))) return false;
+        if (fstVal === "CLOSED" && !r.closed && r.defectCount > 0) return false;
+        if (fq && !`${r.typeLabel} ${r.typePdf} ${r.date} ${r.kmFrom} ${r.kmTo} ${r.by} ${r.ref} ${r.remarks} ${(r.defects||[]).map(d=>d.note).join(" ")}`.toLowerCase().includes(fq)) return false;
+        return true;
+      });
+
+      const listEl = document.getElementById("insp-reg-list");
+      if (listEl) {
+        if (!filtered.length) {
+          listEl.innerHTML = `<div style="padding:14px;border-radius:10px;background:#f8fafc;border:1px dashed #cbd5e1;font-size:12px;color:#64748b;text-align:center;">इस फ़िल्टर के लिए कोई इंस्पेक्शन रिकॉर्ड नहीं मिला। <strong>"📝 नया इंस्पेक्शन दर्ज करें"</strong> टैब से नया रिकॉर्ड सेव करें!</div>`;
+        } else {
+          listEl.innerHTML = filtered.map(r => {
+            const t = inspTypeById(r.typeId);
+            const hasOpen = !r.closed && (r.defectCount || 0) > 0;
+            return `<div class="te-insp-rec-card" style="border-left:4px solid ${hasOpen ? "#dc2626" : t.color};">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+                  <span class="te-insp-pill" style="background:${t.color};color:#fff;">${t.icon} ${escHtml(r.typeLabel)}</span>
+                  <strong style="font-size:12.5px;">${escHtml(r.date)}</strong>
+                  <span style="font-size:11.5px;color:#334155;font-weight:700;">${escHtml(r.station)} • ${escHtml(r.line)} • KM ${escHtml(r.kmFrom||"-")}–${escHtml(r.kmTo||"-")}</span>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:4px;">
+                  <span class="te-insp-pill" style="background:#dcfce7;color:#166534;">✓ ${r.okCount||0}</span>
+                  <span class="te-insp-pill" style="background:#fef3c7;color:#92400e;">⚠ ${r.watchCount||0}</span>
+                  <span class="te-insp-pill" style="background:${hasOpen ? "#fee2e2" : "#dcfce7"};color:${hasOpen ? "#991b1b" : "#166534"};">${hasOpen ? `🔴 ${r.defectCount} Open` : "✅ Closed/Clear"}</span>
+                </div>
+              </div>
+              <div style="font-size:11px;color:#475569;"><strong>द्वारा:</strong> ${escHtml(r.by||"-")} (${escHtml(r.desig||"-")}) ${r.ref ? `| <strong>Ref:</strong> ${escHtml(r.ref)}` : ""} ${r.remarks ? `| ${escHtml(r.remarks.slice(0,90))}` : ""}</div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                <button type="button" data-ir-pdf="${escHtml(r.id)}" style="padding:4px 9px;border-radius:7px;border:none;background:#1d4ed8;color:#fff;font-size:11px;font-weight:800;cursor:pointer;">📄 PDF</button>
+                <button type="button" data-ir-tog="${escHtml(r.id)}" style="padding:4px 9px;border-radius:7px;border:none;background:${r.closed?"#fef3c7":"#dcfce7"};color:${r.closed?"#92400e":"#166534"};font-size:11px;font-weight:800;cursor:pointer;">${r.closed ? "↺ Open करें" : "✓ Closed मार्क"}</button>
+                <button type="button" data-ir-del="${escHtml(r.id)}" style="padding:4px 9px;border-radius:7px;border:none;background:#fee2e2;color:#b91c1c;font-size:11px;font-weight:800;cursor:pointer;">🗑 हटाएँ</button>
+              </div>
+            </div>`;
+          }).join("");
+          listEl.querySelectorAll("[data-ir-pdf]").forEach(b => b.onclick = () => {
+            const rec = inspRecords.find(x => x.id === b.dataset.irPdf);
+            if (!rec) return;
+            const bytes = buildInspPdfBytes(rec);
+            if (bytes) { downloadBlob(new Blob([bytes], { type: "application/pdf" }), `TMS_ADEN_TKD_${rec.typeId}_${rec.date}.pdf`); showToast("📄 इंस्पेक्शन PDF डाउनलोड हुई"); }
+          });
+          listEl.querySelectorAll("[data-ir-tog]").forEach(b => b.onclick = () => {
+            const rec = inspRecords.find(x => x.id === b.dataset.irTog);
+            if (!rec) return;
+            rec.closed = !rec.closed;
+            inspSaveData(); renderInspRegister();
+          });
+          listEl.querySelectorAll("[data-ir-del]").forEach(b => b.onclick = () => {
+            inspRecords = inspRecords.filter(x => x.id !== b.dataset.irDel);
+            inspSaveData(); renderInspRegister(); showToast("रिकॉर्ड हटाया गया");
+          });
+        }
+      }
+
+      // IRPWM frequency reference table
+      const ft = document.getElementById("insp-freq-table");
+      if (ft && !ft.innerHTML) {
+        ft.innerHTML = `<table class="te-matrix-tbl" style="min-width:520px;">
+          <thead><tr><th>इंस्पेक्शन प्रकार</th><th>मानक आवृत्ति (Frequency)</th><th>मुख्य फोकस बिंदु</th></tr></thead>
+          <tbody>${IRPWM_FREQ_ROWS.map(([a, b, c]) => `<tr class="te-matrix-row"><td>${escHtml(a)}</td><td style="text-align:left;">${escHtml(b)}</td><td style="text-align:left;font-weight:600;color:#475569;">${escHtml(c)}</td></tr>`).join("")}</tbody>
+        </table>`;
+      }
+    }
+
+    function initInspectionRegister() {
+      inspLoadData();
+      const dInp = document.getElementById("insp-date");
+      if (dInp && !dInp.value) dInp.value = todayIso();
+      const ddInp = document.getElementById("diary-date");
+      if (ddInp && !ddInp.value) ddInp.value = todayIso();
+
+      inspTypeById(inspActiveType).checks.forEach((_, i) => { inspChecks[i] = "ok"; });
+      document.querySelectorAll("[data-insp-sub]").forEach(b => b.onclick = () => inspSwitchSub(b.dataset.inspSub));
+
+      renderInspTypeGrid();
+      updateInspFormHead();
+      renderInspSpecialBox();
+      renderInspChecklist();
+      renderInspDefectRows();
+      renderDiaryGuideAndTags();
+      updateInspGlobalBadges();
+
+      document.getElementById("insp-all-ok-btn")?.addEventListener("click", () => {
+        inspTypeById(inspActiveType).checks.forEach((_, i) => { inspChecks[i] = "ok"; });
+        renderInspChecklist(); updateInspLiveBadges();
+      });
+      document.getElementById("insp-add-def-btn")?.addEventListener("click", () => {
+        inspDefects.push({ km: "", note: "", prio: "High", owner: "JE/P.Way", due: todayIso(), status: "Open" });
+        renderInspDefectRows();
+      });
+      document.getElementById("insp-save-btn")?.addEventListener("click", () => {
+        const rec = collectInspFormRecord();
+        inspRecords.unshift(rec);
+        inspSaveData();
+        showToast(`✅ ${rec.typeLabel} इंस्पेक्शन रजिस्टर में सेव हो गया!`);
+      });
+      document.getElementById("insp-pdf-btn")?.addEventListener("click", () => {
+        const rec = collectInspFormRecord();
+        const bytes = buildInspPdfBytes(rec);
+        if (bytes) { downloadBlob(new Blob([bytes], { type: "application/pdf" }), `TMS_ADEN_TKD_${rec.typeId}_${rec.date}.pdf`); showToast("📄 A4 इंस्पेक्शन PDF तैयार!"); }
+      });
+      document.getElementById("insp-sample-btn")?.addEventListener("click", () => {
+        document.getElementById("insp-km-from").value = "1480/200";
+        document.getElementById("insp-km-to").value = "1492/600";
+        document.getElementById("insp-time").value = "08:00 - 11:15";
+        document.getElementById("insp-station").value = "PWL";
+        document.getElementById("insp-by").value = "JE/P.Way (TKD)";
+        document.getElementById("insp-with").value = "Keyman & Mate";
+        document.getElementById("insp-ref").value = "Push Trolley-02 / MTJ-OKA";
+        document.getElementById("insp-remarks").value = "Section generally satisfactory. Spot packing and ERC replacement ordered at KM 1482/400.";
+        inspChecks[3] = "defect"; inspChecks[4] = "watch";
+        inspDefects = [{ km: "1482/400", note: "4 ERC missing & slight mud pumping", prio: "High", owner: "Gang-12", due: todayIso(), status: "Open" }];
+        renderInspChecklist(); renderInspDefectRows();
+        showToast("✨ उदाहरण डेटा भरा गया");
+      });
+      document.getElementById("insp-clear-btn")?.addEventListener("click", () => {
+        ["insp-time","insp-km-from","insp-km-to","insp-by","insp-with","insp-ref","insp-remarks"].forEach(id => { const el = document.getElementById(id); if (el) el.value = ""; });
+        inspDefects = [];
+        inspChecks = {};
+        inspTypeById(inspActiveType).checks.forEach((_, i) => { inspChecks[i] = "ok"; });
+        renderInspSpecialBox(); renderInspChecklist(); renderInspDefectRows();
+        showToast("फॉर्म साफ़ किया गया");
+      });
+
+      // Diary bindings
+      document.getElementById("diary-insert-tpl-btn")?.addEventListener("click", () => {
+        const ta = document.getElementById("diary-notes");
+        if (!ta) return;
+        ta.value = "1. रेल/वेल्ड स्थिति: \n2. जोड़/स्लीपर/ERC/लाइनर: \n3. ट्रैक ज्योमेट्री (Gauge/XL/Twist/Alignment): \n4. बैलास्ट कुशन (<250mm स्पॉट) व सेस/ड्रेनेज: \n5. ब्रिज/कर्व/बाउंड्री: \n6. बोर्ड, सिग्नल, कीमैन व पेट्रोलमैन सुरक्षा: \n7. कार्य प्रगति व SOD क्लियरेंस: \n8. पेंडिंग अनुपालन / निर्देश: ";
+        ta.focus();
+        showToast("📋 डेली नोट हेडिंग्स डायरी में भर दी गईं");
+      });
+      document.getElementById("diary-save-btn")?.addEventListener("click", () => {
+        const notes = document.getElementById("diary-notes")?.value.trim() || "";
+        if (!notes) { showToast("कृपया आज के नोट्स लिखें"); return; }
+        diaryEntries.unshift({
+          id: "DRY-" + Date.now(),
+          date: document.getElementById("diary-date")?.value || todayIso(),
+          km: document.getElementById("diary-km")?.value.trim() || "",
+          temp: document.getElementById("diary-temp")?.value.trim() || "",
+          staff: document.getElementById("diary-staff")?.value.trim() || "",
+          tags: [...diarySelTags],
+          notes,
+          action: document.getElementById("diary-action")?.value.trim() || "",
+          next: document.getElementById("diary-next")?.value.trim() || ""
+        });
+        inspSaveData(); renderDiaryList();
+        document.getElementById("diary-notes").value = "";
+        document.getElementById("diary-action").value = "";
+        document.getElementById("diary-next").value = "";
+        showToast("✅ डेली डायरी सेव हो गई!");
+      });
+      document.getElementById("diary-pdf-btn")?.addEventListener("click", () => {
+        if (!diaryEntries.length) { showToast("पहले कम से कम 1 डायरी एंट्री सेव करें"); return; }
+        const bytes = buildDiaryPdfBytes(diaryEntries);
+        if (bytes) { downloadBlob(new Blob([bytes], { type: "application/pdf" }), `TMS_ADEN_TKD_Daily_Diary_${todayIso()}.pdf`); showToast("📄 डेली डायरी PDF तैयार!"); }
+      });
+      document.getElementById("diary-search")?.addEventListener("input", renderDiaryList);
+
+      // Register filters & export/import
+      ["insp-flt-type","insp-flt-st","insp-flt-status"].forEach(id => document.getElementById(id)?.addEventListener("change", renderInspRegister));
+      document.getElementById("insp-flt-q")?.addEventListener("input", renderInspRegister);
+      document.getElementById("insp-csv-btn")?.addEventListener("click", () => {
+        if (!inspRecords.length) { showToast("रजिस्टर खाली है"); return; }
+        const q = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+        const lines = ["Date,Type,Station,Line,KM From,KM To,Inspector,Designation,Ref,OK,Watch,Defects,Closed,Remarks"];
+        inspRecords.forEach(r => lines.push([r.date, r.typePdf, r.station, r.line, r.kmFrom, r.kmTo, r.by, r.desig, r.ref, r.okCount, r.watchCount, r.defectCount, r.closed?"Closed":"Open", r.remarks].map(q).join(",")));
+        downloadBlob(new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8" }), `TMS_ADEN_TKD_Inspection_Register_${todayIso()}.csv`);
+        showToast("📊 मास्टर इंस्पेक्शन CSV डाउनलोड हुई");
+      });
+      document.getElementById("insp-json-exp-btn")?.addEventListener("click", () => {
+        const payload = { app: "TMS ADEN/TKD", exportedAt: new Date().toISOString(), inspections: inspRecords, diary: diaryEntries };
+        downloadBlob(new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" }), `TMS_ADEN_TKD_Insp_Backup_${todayIso()}.json`);
+        showToast("💾 JSON बैकअप डाउनलोड हुआ");
+      });
+      document.getElementById("insp-json-imp")?.addEventListener("change", (ev) => {
+        const f = ev.target.files?.[0]; if (!f) return;
+        const rd = new FileReader();
+        rd.onload = () => {
+          try {
+            const p = JSON.parse(String(rd.result || "{}"));
+            const seenI = new Set(inspRecords.map(x => x.id));
+            let addI = 0, addD = 0;
+            (p.inspections || []).forEach(x => { if (x && x.id && !seenI.has(x.id)) { inspRecords.push(x); addI++; } });
+            const seenD = new Set(diaryEntries.map(x => x.id));
+            (p.diary || []).forEach(x => { if (x && x.id && !seenD.has(x.id)) { diaryEntries.push(x); addD++; } });
+            inspSaveData(); renderInspRegister(); renderDiaryList();
+            showToast(`📂 मर्ज पूर्ण: +${addI} इंस्पेक्शन, +${addD} डायरी`);
+          } catch { showToast("अमान्य JSON फ़ाइल"); }
+        };
+        rd.readAsText(f);
+        ev.target.value = "";
+      });
+    }
+
+    initInspectionRegister();
 
     window.__PF1_APP__ = {
       buildProformaPDF,
