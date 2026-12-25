@@ -401,6 +401,56 @@
     }
     #panel-insp { max-width: 100%; overflow-x: hidden; }
 
+  
+    /* --- Inspection Document Upload, Handwriting OCR & Voice --- */
+    .te-ocr-card {
+      border: 1.5px solid #93c5fd; border-radius: 12px; padding: 12px;
+      background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 55%, #f0fdf4 100%);
+    }
+    .te-ocr-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 820px) { .te-ocr-grid { grid-template-columns: 1.05fr 1fr; align-items: start; } }
+    .te-ocr-preview-box {
+      border: 1.5px dashed #60a5fa; border-radius: 10px; background: #ffffff;
+      min-height: 150px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 8px; overflow: hidden; text-align: center;
+    }
+    .te-ocr-preview-box canvas { max-width: 100%; max-height: 280px; border-radius: 6px; border: 1px solid #cbd5e1; }
+    .te-ocr-tools { display: flex; flex-wrap: wrap; gap: 5px; }
+    .te-ocr-tool-b {
+      padding: 4.5px 9px; border-radius: 7px; border: 1px solid #cbd5e1;
+      background: #ffffff; color: #1e293b; font-size: 10.8px; font-weight: 800; cursor: pointer;
+    }
+    .te-ocr-tool-b:hover { background: #dbeafe; border-color: #2563eb; }
+    .te-ocr-tool-b.on { background: #0b2d56; border-color: #0b2d56; color: #fde68a; }
+    .te-ocr-prog {
+      width: 100%; height: 9px; border-radius: 999px; background: #e2e8f0; overflow: hidden;
+    }
+    .te-ocr-prog-bar {
+      height: 100%; width: 0%; background: linear-gradient(90deg, #1d4ed8, #16a34a); transition: width 0.2s ease;
+    }
+    .te-qchip-bar { display: flex; flex-wrap: wrap; gap: 5px; }
+    .te-qchip {
+      padding: 4px 8.5px; border-radius: 999px; border: 1px solid #fda4af;
+      background: #fff1f2; color: #9f1239; font-size: 10.5px; font-weight: 800; cursor: pointer;
+    }
+    .te-qchip:hover { background: #be123c; color: #ffffff; border-color: #be123c; }
+    .te-doc-strip { display: flex; flex-wrap: wrap; gap: 8px; }
+    .te-doc-thumb {
+      width: 96px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff;
+      padding: 3px; position: relative; font-size: 9.5px; text-align: center;
+    }
+    .te-doc-thumb img { width: 100%; height: 64px; object-fit: cover; border-radius: 5px; display: block; }
+    .te-doc-del {
+      position: absolute; top: -6px; right: -6px; width: 19px; height: 19px;
+      border-radius: 999px; border: none; background: #dc2626; color: #fff;
+      font-size: 10px; font-weight: 900; cursor: pointer; line-height: 19px; padding: 0;
+    }
+    .te-mic-btn.listening {
+      background: #dc2626 !important; color: #ffffff !important;
+      animation: tePulse 1s infinite;
+    }
+    @keyframes tePulse { 0%,100% { box-shadow: 0 0 0 0 rgba(220,38,38,0.5); } 50% { box-shadow: 0 0 0 7px rgba(220,38,38,0); } }
+
   </style>
   <style>
     * { box-sizing: border-box; }
@@ -2047,6 +2097,90 @@
               <h3 class="text-sm font-extrabold" style="color:#991b1b;">4. दर्ज किए गए दोष / स्पॉट नोट्स (Defects &amp; Observations)</h3>
               <button type="button" id="insp-add-def-btn" class="te-insp-btn" style="background:#0f3a6e;color:#fff;padding:6px 11px;font-size:11px;">+ नया दोष / नोट जोड़ें</button>
             </div>
+                        <!-- Smart Document / Handwriting Scanner & Voice Note Tool -->
+            <div id="insp-ocr-box" class="te-ocr-card space-y-2.5">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;">
+                <div>
+                  <div style="font-size:12.5px;font-weight:900;color:#0b2d56;">📸 डायरी फ़ोटो / डॉक्यूमेंट अपलोड → ऑटो English इंस्पेक्शन नोट (OCR)</div>
+                  <div style="font-size:10.5px;color:#475569;">हैंडराइटिंग फ़ोटो खींचें, इमेज साफ़ करें, टेक्स्ट पढ़ें, हिंदी/Hinglish को official English में बदलें और सीधे दोष सूची/PDF में जोड़ें।</div>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:5px;">
+                  <label class="te-insp-btn" style="background:#0f3a6e;color:#fde68a;padding:6px 10px;font-size:11px;display:inline-flex;align-items:center;cursor:pointer;">
+                    📷 कैमरा फ़ोटो<input id="insp-cam-inp" type="file" accept="image/*" capture="environment" style="display:none;"/>
+                  </label>
+                  <label class="te-insp-btn" style="background:#1d4ed8;color:#fff;padding:6px 10px;font-size:11px;display:inline-flex;align-items:center;cursor:pointer;">
+                    📂 डॉक्यूमेंट अपलोड<input id="insp-doc-inp" type="file" accept="image/*,.pdf" multiple style="display:none;"/>
+                  </label>
+                  <button type="button" id="insp-mic-btn" class="te-insp-btn te-mic-btn" style="background:#047857;color:#fff;padding:6px 10px;font-size:11px;">🎤 बोलकर लिखें</button>
+                </div>
+              </div>
+
+              <div class="te-ocr-grid">
+                <!-- Left: Preview + Image Enhancement -->
+                <div class="space-y-2">
+                  <div class="te-ocr-preview-box" id="insp-ocr-preview-box">
+                    <canvas id="insp-ocr-canvas" class="hidden"></canvas>
+                    <div id="insp-ocr-placeholder" style="font-size:11.5px;color:#64748b;font-weight:700;">
+                      📄 अभी कोई फ़ोटो/डॉक्यूमेंट नहीं चुना गया<br>
+                      <span style="font-size:10px;font-weight:600;">ऊपर <strong>"कैमरा फ़ोटो"</strong> या <strong>"डॉक्यूमेंट अपलोड"</strong> दबाएँ</span>
+                    </div>
+                  </div>
+                  <div class="te-ocr-tools">
+                    <button type="button" class="te-ocr-tool-b" id="ocr-rot-btn">↻ 90° घुमाएँ</button>
+                    <button type="button" class="te-ocr-tool-b on" data-ocr-flt="none">Original</button>
+                    <button type="button" class="te-ocr-tool-b" data-ocr-flt="gray">Grayscale</button>
+                    <button type="button" class="te-ocr-tool-b" data-ocr-flt="boost">⚡ Ink Boost</button>
+                    <button type="button" class="te-ocr-tool-b" id="ocr-attach-btn" style="background:#ecfdf5;border-color:#16a34a;color:#166534;">📎 PDF में संलग्न</button>
+                  </div>
+                  <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+                    <select id="ocr-lang-sel" class="te-insp-inp" style="max-width:160px;padding:5px 7px;font-size:11px;">
+                      <option value="eng">English (तेज़ व सटीक)</option>
+                      <option value="eng+hin">English + हिंदी (मिश्रित)</option>
+                      <option value="hin">हिंदी (Hindi)</option>
+                    </select>
+                    <button type="button" id="ocr-run-tess-btn" class="te-insp-btn" style="background:#0f3a6e;color:#fff;padding:6px 11px;font-size:11px;">🔍 फ्री OCR पढ़ें</button>
+                    <button type="button" id="ocr-run-ai-btn" class="te-insp-btn" style="background:#7c3aed;color:#fff;padding:6px 11px;font-size:11px;">✨ AI हैंडराइटिंग पढ़ें</button>
+                  </div>
+                  <details style="font-size:10.5px;color:#334155;background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:6px 9px;">
+                    <summary style="font-weight:800;cursor:pointer;color:#5b21b6;">⚙ AI Vision OCR सेटिंग (कर्सिव हैंडराइटिंग के लिए वैकल्पिक Gemini Key)</summary>
+                    <div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;">
+                      <input id="ocr-gemini-key" type="password" placeholder="आपकी व्यक्तिगत Gemini API Key (सिर्फ़ इसी फ़ोन में सेव)" class="te-insp-inp" style="flex:1 1 200px;font-size:11px;"/>
+                      <button type="button" id="ocr-save-key-btn" class="te-insp-btn" style="background:#5b21b6;color:#fff;padding:5px 9px;font-size:10.5px;">सेव</button>
+                      <button type="button" id="ocr-clr-key-btn" class="te-insp-btn" style="background:#fee2e2;color:#b91c1c;padding:5px 9px;font-size:10.5px;">हटाएँ</button>
+                    </div>
+                    <div style="font-size:9.8px;color:#64748b;margin-top:4px;">नोट: <strong>फ्री OCR (Tesseract.js)</strong> बिना किसी Key के चलता है (प्रिंटेड व साफ़ हैंडराइटिंग के लिए बढ़िया)। तेज़/कर्सिव हिंदी-इंग्लिश डायरी हैंडराइटिंग को सीधे साफ़ English में बदलने के लिए अपनी Gemini API Key लगाएँ। Key केवल आपके डिवाइस के <code>localStorage</code> में रहती है।</div>
+                  </details>
+                </div>
+
+                <!-- Right: Progress + Editable English Text + Actions -->
+                <div class="space-y-2">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span id="ocr-status-txt" style="font-size:11px;font-weight:800;color:#0f3a6e;">तैयार — फ़ोटो चुनें या माइक से बोलें</span>
+                    <span id="ocr-pct-txt" style="font-size:10.5px;font-weight:800;color:#475569;"></span>
+                  </div>
+                  <div class="te-ocr-prog"><div id="ocr-prog-bar" class="te-ocr-prog-bar"></div></div>
+                  <textarea id="insp-ocr-out" rows="6" class="te-insp-inp" placeholder="यहाँ पढ़ा गया या बोला गया टेक्स्ट आएगा...&#10;उदाहरण (हर लाइन एक दोष):&#10;KM 1482/400 - 4 ERC missing, mud pumping observed (Urgent)&#10;KM 1485/200 - ballast cushion deficient, packing needed"></textarea>
+                  <div style="display:flex;flex-wrap:wrap;gap:5px;">
+                    <button type="button" id="ocr-to-eng-btn" class="te-insp-btn" style="background:#0e7490;color:#fff;padding:6px 10px;font-size:10.8px;">✨ Hindi→English फ़ॉर्मेट</button>
+                    <button type="button" id="ocr-add-def-btn" class="te-insp-btn" style="background:#dc2626;color:#fff;padding:6px 10px;font-size:10.8px;">➕ दोष सूची में जोड़ें</button>
+                    <button type="button" id="ocr-add-rem-btn" class="te-insp-btn" style="background:#16a34a;color:#fff;padding:6px 10px;font-size:10.8px;">📝 Remarks में जोड़ें</button>
+                    <button type="button" id="ocr-to-diary-btn" class="te-insp-btn" style="background:#f59e0b;color:#0b2d56;padding:6px 10px;font-size:10.8px;">📒 डायरी में भेजें</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quick 1-Click Common P-Way Defect Chips -->
+              <div style="border-top:1px dashed #cbd5e1;padding-top:7px;">
+                <div style="font-size:10.5px;font-weight:800;color:#475569;margin-bottom:4px;">⚡ क्विक दोष बटन (1 क्लिक में आधिकारिक English दोष जोड़ें):</div>
+                <div id="insp-qchip-bar" class="te-qchip-bar"></div>
+              </div>
+
+              <!-- Attached Documents / Diary Photos (Embedded into PDF Page 2!) -->
+              <div id="insp-docs-wrap" class="hidden" style="border-top:1px dashed #cbd5e1;padding-top:7px;">
+                <div style="font-size:10.5px;font-weight:800;color:#065f46;margin-bottom:5px;">📎 संलग्न डॉक्यूमेंट / डायरी फ़ोटो (<span id="insp-docs-cnt">0</span>/4 — PDF Page 2 में स्वतः जुड़ेंगे):</div>
+                <div id="insp-docs-strip" class="te-doc-strip"></div>
+              </div>
+            </div>
             <div id="insp-defects-mount" class="space-y-2"></div>
             <div>
               <label class="te-insp-lbl">सामान्य टिप्पणी / डेली नोट सारांश (General Remarks)</label>
@@ -2069,7 +2203,7 @@
                 <h3 class="text-sm font-extrabold" style="color:#0b2d56;">📖 सेक्शन इंस्पेक्शन — डेली नोट डायरी में क्या-क्या नोट करें? (Complete P-Way Checklist)</h3>
                 <p style="font-size:11px;color:#64748b;">अपने डेली नोट डायरी में ट्रैक से संबंधित सभी ज़रूरी बिंदु — नीचे से 1-क्लिक में टेम्पलेट कॉपी करें।</p>
               </div>
-              <button type="button" id="diary-insert-tpl-btn" class="te-insp-btn" style="background:#0f3a6e;color:#fde68a;">📋 ये सभी हेडिंग्स डायरी में भरें</button>
+              <button type="button" onclick="document.querySelector('[data-insp-sub=\'new\']').click();setTimeout(()=>document.getElementById('insp-ocr-box')?.scrollIntoView({behavior:'smooth'}),120);" class="te-insp-btn" style="background:#7c3aed;color:#fff;margin-right:4px;">📷 हैंडराइटिंग स्कैन करें</button><button type="button" id="diary-insert-tpl-btn" class="te-insp-btn" style="background:#0f3a6e;color:#fde68a;">📋 ये सभी हेडिंग्स डायरी में भरें</button>
             </div>
             <div id="diary-guide-grid" class="te-diary-grid"></div>
           </section>
@@ -11133,6 +11267,7 @@
     var inspActiveType = "push_trolley";
     var inspChecks = {};
     var inspDefects = [];
+        inspDocs = []; ocrSourceImg = null; const _cv = document.getElementById("insp-ocr-canvas"); if (_cv) _cv.classList.add("hidden"); const _ph = document.getElementById("insp-ocr-placeholder"); if (_ph) _ph.classList.remove("hidden"); const _oo = document.getElementById("insp-ocr-out"); if (_oo) _oo.value = ""; if (typeof renderInspDocsStrip === "function") renderInspDocsStrip();
     var inspRecords = [];
     var diaryEntries = [];
     var diarySelTags = new Set(["Geometry", "Fittings"]);
@@ -11421,6 +11556,7 @@
         watchCount: checks.filter(c => c.status === "watch").length,
         defectCount: chkDef + openRowDefs,
         closed: (chkDef + openRowDefs) === 0,
+        photos: (Array.isArray(inspDocs) ? inspDocs.slice(0, 4) : []),
         createdAt: new Date().toISOString()
       };
     }
@@ -11663,7 +11799,7 @@
                   <span class="te-insp-pill" style="background:${hasOpen ? "#fee2e2" : "#dcfce7"};color:${hasOpen ? "#991b1b" : "#166534"};">${hasOpen ? `🔴 ${r.defectCount} Open` : "✅ Closed/Clear"}</span>
                 </div>
               </div>
-              <div style="font-size:11px;color:#475569;"><strong>द्वारा:</strong> ${escHtml(r.by||"-")} (${escHtml(r.desig||"-")}) ${r.ref ? `| <strong>Ref:</strong> ${escHtml(r.ref)}` : ""} ${r.remarks ? `| ${escHtml(r.remarks.slice(0,90))}` : ""}</div>
+              <div style="font-size:11px;color:#475569;"><strong>द्वारा:</strong> ${escHtml(r.by||"-")} (${escHtml(r.desig||"-")}) ${r.ref ? `| <strong>Ref:</strong> ${escHtml(r.ref)}` : ""} ${(r.photos && r.photos.length) ? `| <strong>📎 ${r.photos.length} फ़ोटो/Doc</strong>` : ""} ${r.remarks ? `| ${escHtml(r.remarks.slice(0,90))}` : ""}</div>
               <div style="display:flex;flex-wrap:wrap;gap:6px;">
                 <button type="button" data-ir-pdf="${escHtml(r.id)}" style="padding:4px 9px;border-radius:7px;border:none;background:#1d4ed8;color:#fff;font-size:11px;font-weight:800;cursor:pointer;">📄 PDF</button>
                 <button type="button" data-ir-tog="${escHtml(r.id)}" style="padding:4px 9px;border-radius:7px;border:none;background:${r.closed?"#fef3c7":"#dcfce7"};color:${r.closed?"#92400e":"#166534"};font-size:11px;font-weight:800;cursor:pointer;">${r.closed ? "↺ Open करें" : "✓ Closed मार्क"}</button>
@@ -11831,7 +11967,438 @@
       });
     }
 
+    // ================= HANDWRITING OCR, DOCUMENT UPLOAD, VOICE & ENGLISH FORMATTER =================
+    var inspDocs = []; // Max 4 compressed JPEGs embedded into rec.photos & PDF Appendix
+    var ocrSourceImg = null;
+    var ocrRotation = 0;
+    var ocrFilter = "none";
+    var ocrMicRec = null;
+    var OCR_GEMINI_KEY_LS = "tms_aden_tkd_gemini_key";
+
+    const INSP_QUICK_DEFECTS = [
+      ["4 ERC Missing", "4 ERC missing; immediate replacement required", "High"],
+      ["Mud Pumping", "Mud pumping observed; spot packing & deep screening planned", "High"],
+      ["Loose Packing", "Loose packing noticed under joints/sleepers; tamping required", "Routine"],
+      ["Wide Gauge >+5", "Wide gauge (>+5 mm) observed; urgent gauge adjustment required", "Urgent"],
+      ["Tight Gauge <-5", "Tight gauge (<-5 mm) observed; urgent correction required", "Urgent"],
+      ["Ballast Deficient", "Ballast cushion/shoulder deficient (<250 mm); unloading required", "High"],
+      ["AT Weld Crack", "Suspected AT weld defect/crack; clamp & JFP provided, USFD check due", "Urgent"],
+      ["JFP Needed", "Joggled fish plate (JFP) required at weld/joint location", "High"],
+      ["SEJ Creep", "SEJ gap unequal / creep observed; adjustment required", "High"],
+      ["Cess Cut", "Cess cut / rain cut noticed; earthwork restoration needed", "Routine"],
+      ["Drain Choked", "Side drain choked causing waterlogging; cleaning required", "Routine"],
+      ["Board Faded", "Speed/Whistle/TSR board faded or vegetation obstructing view", "Routine"]
+    ];
+
+    const HI_TO_EN_RULES = [
+      [/तुरंत|अति\s*आवश्यक|खतरनाक|जल्दी/gi, "urgent"],
+      [/मड\s*पंपिंग|कीचड़/gi, "mud pumping observed"],
+      [/लू[ज़ज]\s*पैकिंग|ढीली\s*पैकिंग/gi, "loose packing"],
+      [/पैकिंग\s*(?:जरूरी|आवश्यक)/gi, "packing required"],
+      [/ईआरसी\s*(?:गायब|मिसिंग|नहीं)|missing\s*erc/gi, "ERC missing"],
+      [/ढीले\s*ईआरसी|लूज़\s*ईआरसी/gi, "loose ERC"],
+      [/टूटे\s*ईआरसी|टूटा\s*ईआरसी/gi, "broken ERC"],
+      [/जोगल्ड\s*फिश\s*प्लेट|जोगल\s*प्लेट/gi, "joggled fish plate (JFP) required"],
+      [/फिश\s*प्लेट\s*बोल्ट/gi, "fish plate bolts"],
+      [/ऑइलिंग|ग्रीसिंग/gi, "oiling and greasing due"],
+      [/गेज\s*(?:ज्यादा|वाइड|बढ़ा)/gi, "wide gauge (>+5 mm)"],
+      [/गेज\s*(?:कम|टाइट|घटा)/gi, "tight gauge (<-5 mm)"],
+      [/गेज/gi, "gauge"],
+      [/क्रॉस\s*लेवल/gi, "cross level (XL)"],
+      [/ट्विस्ट/gi, "twist"],
+      [/अलाइनमेंट|किंक|स्विंग/gi, "alignment kink/swing"],
+      [/वर्साइन/gi, "versine"],
+      [/बैलास्ट\s*(?:कम|कमी)|कुशन\s*कम/gi, "ballast cushion deficient (<250 mm)"],
+      [/बैलास्ट/gi, "ballast"],
+      [/रेल\s*फ्रैक्चर|फ्रैक्चर/gi, "rail fracture noticed - immediate protection"],
+      [/वेल्ड\s*क्रैक|वेल्ड\s*खराब/gi, "AT/FB weld crack/defect"],
+      [/क्रैक|दरार/gi, "crack noticed"],
+      [/वेल्ड/gi, "weld"],
+      [/क्लैम्प/gi, "clamp provided"],
+      [/स्लीपर\s*(?:क्रैक|टूटा)/gi, "broken/cracked sleeper"],
+      [/स्लीपर/gi, "sleeper"],
+      [/लाइनर\s*(?:गायब|कम|टूटा)/gi, "GFN liner missing/damaged"],
+      [/लाइनर/gi, "liner"],
+      [/रबर\s*पैड/gi, "grooved rubber pad (GRP)"],
+      [/ग्लूड\s*जॉइंट|ग्लुड\s*जॉइंट/gi, "glued joint"],
+      [/इन्सुलेशन/gi, "insulation check required"],
+      [/एसईजे|सेज़/gi, "SEJ"],
+      [/क्रीप/gi, "creep observed"],
+      [/सेस\s*कट/gi, "cess cut observed"],
+      [/ड्रेन\s*(?:जाम|बंद)/gi, "side drain choked"],
+      [/जलभराव|पानी\s*भरा/gi, "waterlogging observed"],
+      [/झाड़ी|जंगल/gi, "vegetation/jungle cutting required"],
+      [/अतिक्रमण/gi, "encroachment noticed"],
+      [/ब्रिज\s*अप्रोच/gi, "bridge approach settlement"],
+      [/गार्ड\s*रेल/gi, "guard rail"],
+      [/चेक\s*रेल/gi, "check rail"],
+      [/पॉइंट\s*(?:एंड\s*क्रॉसिंग|क्रॉसिंग)?/gi, "P. Xing"],
+      [/कर्व/gi, "curve"],
+      [/बोर्ड\s*(?:धुंधला|टूटा|गायब)/gi, "board faded/damaged"],
+      [/बोल्ट\s*(?:ढीला|गायब|कम)/gi, "bolt loose/missing"],
+      [/कीमैन/gi, "Keyman"],
+      [/पेट्रोलमैन/gi, "Patrolman"],
+      [/गैंग/gi, "Gang"],
+      [/बदलाव|बदलना|लगाना|लगाएँ/gi, "replacement required"],
+      [/पैकिंग/gi, "packing required"],
+      [/जांच|चेक/gi, "inspection/check required"],
+      [/सफाई/gi, "cleaning required"],
+      [/केएम|किमी|किलोमीटर/gi, "KM"],
+      [/गायब|मिसिंग/gi, "missing"],
+      [/टूटा|टूटी|टूटे/gi, "broken"],
+      [/ढीला|ढीली|ढीले/gi, "loose"],
+      [/कम|कमी/gi, "deficient"],
+      [/ठीक\s*है|संतोषजनक/gi, "satisfactory"],
+      [/खराब/gi, "unsatisfactory / needs attention"],
+      [/ध्यान\s*दें/gi, "watch / attention required"],
+      [/पाया\s*गया|दिखा|देखा/gi, "observed"]
+    ];
+
+    function translateHiToEnRailway(raw) {
+      let s = String(raw || "").trim();
+      if (!s) return "";
+      HI_TO_EN_RULES.forEach(([re, rep]) => { s = s.replace(re, " " + rep + " "); });
+      // Cleanup extra spaces & capitalize each line cleanly
+      return s.split(/\r?\n/).map(line => {
+        let l = line.replace(/\s+/g, " ").replace(/\b(observed|required|missing|loose|broken|urgent|deficient)\s+\1\b/gi, "$1").replace(/\b(observed|required)\b(?:\s+\1\b)+/gi, "$1").replace(/\s*([,;:.])\s*/g, "$1 ").trim();
+        if (!l) return "";
+        l = l.charAt(0).toUpperCase() + l.slice(1);
+        return l;
+      }).filter(Boolean).join("\n");
+    }
+
+    function ocrSetProgress(pct, msg) {
+      const bar = document.getElementById("ocr-prog-bar");
+      const st = document.getElementById("ocr-status-txt");
+      const pt = document.getElementById("ocr-pct-txt");
+      if (bar) bar.style.width = Math.max(0, Math.min(100, pct)) + "%";
+      if (st && msg) st.textContent = msg;
+      if (pt) pt.textContent = pct > 0 ? `${Math.round(pct)}%` : "";
+    }
+
+    function renderOcrCanvas() {
+      const canvas = document.getElementById("insp-ocr-canvas");
+      const ph = document.getElementById("insp-ocr-placeholder");
+      if (!canvas || !ocrSourceImg) return;
+      const rot = ((ocrRotation % 360) + 360) % 360;
+      const maxDim = 1400;
+      let sw = ocrSourceImg.naturalWidth || ocrSourceImg.width;
+      let sh = ocrSourceImg.naturalHeight || ocrSourceImg.height;
+      const scale = Math.min(1, maxDim / Math.max(sw, sh, 1));
+      const dw = Math.max(1, Math.round(sw * scale));
+      const dh = Math.max(1, Math.round(sh * scale));
+      if (rot === 90 || rot === 270) { canvas.width = dh; canvas.height = dw; }
+      else { canvas.width = dw; canvas.height = dh; }
+      const ctx = canvas.getContext("2d");
+      ctx.save();
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.translate(canvas.width / 2, canvas.height / 2);
+      ctx.rotate((rot * Math.PI) / 180);
+      ctx.drawImage(ocrSourceImg, -dw / 2, -dh / 2, dw, dh);
+      ctx.restore();
+
+      if (ocrFilter !== "none") {
+        const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const d = imgData.data;
+        for (let i = 0; i < d.length; i += 4) {
+          let lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+          if (ocrFilter === "boost") {
+            // Boost dark ink contrast & whiten paper background for handwriting OCR
+            lum = lum > 165 ? 255 : (lum < 95 ? 0 : Math.round((lum - 95) * (255 / 70)));
+          }
+          d[i] = d[i + 1] = d[i + 2] = lum;
+        }
+        ctx.putImageData(imgData, 0, 0);
+      }
+      canvas.classList.remove("hidden");
+      if (ph) ph.classList.add("hidden");
+    }
+
+    function getCanvasJpegDataUrl(maxSide = 1200, quality = 0.72) {
+      const src = document.getElementById("insp-ocr-canvas");
+      if (!src || !src.width) return null;
+      const scale = Math.min(1, maxSide / Math.max(src.width, src.height, 1));
+      const c = document.createElement("canvas");
+      c.width = Math.max(1, Math.round(src.width * scale));
+      c.height = Math.max(1, Math.round(src.height * scale));
+      c.getContext("2d").drawImage(src, 0, 0, c.width, c.height);
+      return c.toDataURL("image/jpeg", quality);
+    }
+
+    function renderInspDocsStrip() {
+      const wrap = document.getElementById("insp-docs-wrap");
+      const strip = document.getElementById("insp-docs-strip");
+      const cnt = document.getElementById("insp-docs-cnt");
+      if (!wrap || !strip) return;
+      if (cnt) cnt.textContent = String(inspDocs.length);
+      wrap.classList.toggle("hidden", !inspDocs.length);
+      strip.innerHTML = inspDocs.map((d, i) => `
+        <div class="te-doc-thumb">
+          <img src="${d.data}" alt="${escHtml(d.label || "Doc")}"/>
+          <button type="button" class="te-doc-del" data-doc-del="${i}" title="हटाएँ">✕</button>
+          <div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;font-weight:700;color:#334155;">${escHtml(d.label || `Doc ${i+1}`)}</div>
+        </div>`).join("");
+      strip.querySelectorAll("[data-doc-del]").forEach(b => {
+        b.onclick = () => { inspDocs.splice(parseInt(b.dataset.docDel, 10), 1); renderInspDocsStrip(); };
+      });
+    }
+
+    function attachCurrentDocToRecord(label) {
+      if (!ocrSourceImg) { showToast("पहले कैमरा फ़ोटो या डॉक्यूमेंट चुनें"); return; }
+      if (inspDocs.length >= 4) { showToast("अधिकतम 4 फ़ोटो/डॉक्यूमेंट संलग्न हो सकते हैं"); return; }
+      const url = getCanvasJpegDataUrl(1100, 0.72);
+      if (!url) return;
+      inspDocs.push({ data: url, label: label || `Diary Scan ${inspDocs.length + 1}` });
+      renderInspDocsStrip();
+      showToast(`📎 संलग्न हुआ (${inspDocs.length}/4) — PDF Page 2 में जुड़ेगा!`);
+    }
+
+    function handleOcrFileSelect(files) {
+      if (!files || !files.length) return;
+      const f = files[0];
+      if (f.type === "application/pdf") {
+        ocrSetProgress(0, `PDF चुना गया: ${f.name} (इमेज OCR के लिए फ़ोटो/स्क्रीनशॉट चुनें)`);
+        showToast("📄 OCR पढ़ने के लिए कृपया JPG/PNG फ़ोटो या कैमरा इस्तेमाल करें");
+        return;
+      }
+      if (!f.type.startsWith("image/")) { showToast("कृपया इमेज फ़ोटो (JPG/PNG) चुनें"); return; }
+      const rd = new FileReader();
+      rd.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          ocrSourceImg = img;
+          ocrRotation = 0;
+          ocrFilter = "boost";
+          document.querySelectorAll("[data-ocr-flt]").forEach(b => b.classList.toggle("on", b.dataset.ocrFlt === "boost"));
+          renderOcrCanvas();
+          ocrSetProgress(0, `फ़ोटो लोड हो गई (${f.name}) — अब "फ्री OCR" या "AI हैंडराइटिंग" दबाएँ`);
+          // Auto-attach thumbnail if room left
+          if (inspDocs.length < 4) {
+            const url = getCanvasJpegDataUrl(1050, 0.7);
+            if (url) { inspDocs.push({ data: url, label: (f.name || "Diary Scan").slice(0, 18) }); renderInspDocsStrip(); }
+          }
+        };
+        img.src = rd.result;
+      };
+      rd.readAsDataURL(f);
+    }
+
+    function loadTesseractScript() {
+      return new Promise((resolve, reject) => {
+        if (window.Tesseract) { resolve(window.Tesseract); return; }
+        const s = document.createElement("script");
+        s.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+        s.async = true;
+        s.onload = () => window.Tesseract ? resolve(window.Tesseract) : reject(new Error("Tesseract missing"));
+        s.onerror = () => reject(new Error("इंटरनेट उपलब्ध नहीं है या CDN ब्लॉक है"));
+        document.head.appendChild(s);
+      });
+    }
+
+    async function runFreeTesseractOcr() {
+      if (!ocrSourceImg) { showToast("पहले डायरी की फ़ोटो खींचें या अपलोड करें"); return; }
+      const lang = document.getElementById("ocr-lang-sel")?.value || "eng";
+      const outEl = document.getElementById("insp-ocr-out");
+      try {
+        ocrSetProgress(8, "OCR इंजन लोड हो रहा है (पहली बार कुछ सेकंड लगेंगे)...");
+        const T = await loadTesseractScript();
+        const canvas = document.getElementById("insp-ocr-canvas");
+        const res = await T.recognize(canvas, lang, {
+          logger: m => {
+            if (m && typeof m.progress === "number") {
+              ocrSetProgress(10 + m.progress * 88, `पढ़ रहा है: ${m.status || "processing"}...`);
+            }
+          }
+        });
+        const raw = (res && res.data && res.data.text || "").trim();
+        if (!raw) {
+          ocrSetProgress(0, "कोई स्पष्ट टेक्स्ट नहीं मिला — Ink Boost/Rotate या AI हैंडराइटिंग आज़माएँ।");
+          showToast("टेक्स्ट नहीं मिला — Ink Boost या AI OCR आज़माएँ");
+          return;
+        }
+        const engText = translateHiToEnRailway(raw);
+        if (outEl) outEl.value = engText;
+        ocrSetProgress(100, "✓ OCR पूर्ण! नीचे चेक कर दोष सूची / Remarks में जोड़ें।");
+        showToast("✓ हैंडराइटिंग पढ़ी गई — कृपया KM नंबर जाँच लें");
+      } catch (err) {
+        ocrSetProgress(0, "⚠ OCR त्रुटि: " + (err && err.message || "ऑफ़लाइन"));
+        showToast("⚠ फ्री OCR के लिए इंटरनेट या AI Vision Key आवश्यक है");
+      }
+    }
+
+    async function runGeminiVisionOcr() {
+      if (!ocrSourceImg) { showToast("पहले डायरी की फ़ोटो खींचें या अपलोड करें"); return; }
+      const key = (localStorage.getItem(OCR_GEMINI_KEY_LS) || document.getElementById("ocr-gemini-key")?.value || "").trim();
+      if (!key) {
+        const det = document.querySelector("#insp-ocr-box details");
+        if (det) det.open = true;
+        ocrSetProgress(0, "कृपया नीचे सेटिंग में अपनी Gemini API Key सेव करें (या फ्री OCR दबाएँ)।");
+        showToast("पहले Gemini API Key डालें या फ्री OCR उपयोग करें");
+        return;
+      }
+      const b64Url = getCanvasJpegDataUrl(1280, 0.8);
+      if (!b64Url) return;
+      const b64 = b64Url.split(",")[1];
+      const outEl = document.getElementById("insp-ocr-out");
+      try {
+        ocrSetProgress(25, "✨ AI Vision से हैंडराइटिंग पढ़कर English में बदला जा रहा है...");
+        const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(key)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{
+              parts: [
+                { text: "You are an Indian Railways Permanent Way (P-Way) Engineer assistant. Read all handwritten or printed inspection diary notes in this image (Hindi, English, or Hinglish). Convert them accurately into clean, concise official Indian Railways ENGLISH inspection defect lines. Format EACH observation on its own line as: 'KM XXXX/XXX - <clear English defect & action> (<Urgent/High/Routine>)'. Preserve every exact KM number, OHE mast, point number, ERC, JFP, SEJ, gauge, XL, weld, sleeper, ballast detail. Output ONLY the formatted lines without markdown bullets or extra commentary." },
+                { inline_data: { mime_type: "image/jpeg", data: b64 } }
+              ]
+            }]
+          })
+        });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const data = await resp.json();
+        const txt = (((data.candidates || [])[0] || {}).content || {}).parts?.map(p => p.text || "").join("\n").trim() || "";
+        if (!txt) throw new Error("Empty response");
+        if (outEl) outEl.value = txt;
+        ocrSetProgress(100, "✓ AI हैंडराइटिंग → English अनुवाद पूर्ण!");
+        showToast("✨ हैंडराइटिंग को साफ़ English नोट में बदल दिया गया!");
+      } catch (err) {
+        ocrSetProgress(0, "⚠ AI OCR त्रुटि: " + (err && err.message || "नेटवर्क/Key जाँचें"));
+        showToast("⚠ AI OCR विफल — Key या इंटरनेट जाँचें");
+      }
+    }
+
+    function toggleInspVoiceInput() {
+      const btn = document.getElementById("insp-mic-btn");
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        showToast("इस ब्राउज़र में Voice-to-Text सपोर्ट नहीं है (Chrome/Android इस्तेमाल करें)");
+        return;
+      }
+      if (ocrMicRec) {
+        try { ocrMicRec.stop(); } catch {}
+        ocrMicRec = null;
+        if (btn) { btn.classList.remove("listening"); btn.textContent = "🎤 बोलकर लिखें"; }
+        return;
+      }
+      const rec = new SR();
+      rec.lang = document.getElementById("ocr-lang-sel")?.value === "eng" ? "en-IN" : "hi-IN";
+      rec.continuous = true;
+      rec.interimResults = false;
+      ocrMicRec = rec;
+      if (btn) { btn.classList.add("listening"); btn.textContent = "⏹ सुन रहा है... रोकें"; }
+      ocrSetProgress(50, "🎤 बोलिए (उदा. 'किलोमीटर 1482 बटा 400 पर 4 ईआरसी गायब है')...");
+      rec.onresult = (ev) => {
+        const outEl = document.getElementById("insp-ocr-out");
+        let chunk = "";
+        for (let i = ev.resultIndex; i < ev.results.length; i++) {
+          if (ev.results[i].isFinal) chunk += ev.results[i][0].transcript + " ";
+        }
+        const cleaned = translateHiToEnRailway(chunk);
+        if (outEl && cleaned) {
+          outEl.value = (outEl.value ? outEl.value.trim() + "\n" : "") + cleaned;
+          ocrSetProgress(100, "✓ वॉइस नोट English में जुड़ा!");
+        }
+      };
+      rec.onerror = () => {
+        ocrMicRec = null;
+        if (btn) { btn.classList.remove("listening"); btn.textContent = "🎤 बोलकर लिखें"; }
+        ocrSetProgress(0, "माइक अनुमति जाँचें या फिर से दबाएँ");
+      };
+      rec.onend = () => {
+        ocrMicRec = null;
+        if (btn) { btn.classList.remove("listening"); btn.textContent = "🎤 बोलकर लिखें"; }
+      };
+      try { rec.start(); } catch {}
+    }
+
+    function parseLinesToDefects(raw) {
+      const txt = translateHiToEnRailway(raw);
+      const lines = txt.split(/\r?\n/).map(l => l.replace(/^[-*•\d.)\s]+/, "").trim()).filter(l => l.length > 2);
+      let added = 0;
+      lines.forEach(line => {
+        const kmM = line.match(/(?:KM\s*)?(\d{3,4}\s*[\/\-]\s*\d+(?:\.\d+)?|\d{4}(?:\.\d+)?)/i);
+        const km = kmM ? kmM[1].replace(/\s+/g, "") : "";
+        const prio = /urgent|fracture|imr|buckling|>\+5|<-5|immediate|crack/i.test(line)
+          ? "Urgent"
+          : (/high|missing|mud pumping|ballast|creep|jfp|sej|clamp|deficient/i.test(line) ? "High" : "Routine");
+        const cleanNote = line.replace(/\((?:Urgent|High|Routine)\)/gi, "").replace(/^(?:KM\s*)?\d{3,4}\s*[\/\-]\s*\d+(?:\.\d+)?\s*[-–:]?\s*/i, "").trim() || line;
+        inspDefects.push({ km, note: cleanNote, prio, owner: "JE/P.Way", due: todayIso(), status: "Open" });
+        added++;
+      });
+      if (added) { renderInspDefectRows(); showToast(`➕ ${added} इंग्लिश दोष सूची में जुड़ गए!`); }
+      else showToast("पहले बॉक्स में टेक्स्ट स्कैन या टाइप करें");
+    }
+
+    function initInspOcrScanner() {
+      const keyInp = document.getElementById("ocr-gemini-key");
+      try { const saved = localStorage.getItem(OCR_GEMINI_KEY_LS); if (saved && keyInp) keyInp.value = saved; } catch {}
+
+      document.getElementById("insp-cam-inp")?.addEventListener("change", e => { handleOcrFileSelect(e.target.files); e.target.value = ""; });
+      document.getElementById("insp-doc-inp")?.addEventListener("change", e => { handleOcrFileSelect(e.target.files); e.target.value = ""; });
+      document.getElementById("insp-mic-btn")?.addEventListener("click", toggleInspVoiceInput);
+      document.getElementById("ocr-rot-btn")?.addEventListener("click", () => { if (!ocrSourceImg) return; ocrRotation = (ocrRotation + 90) % 360; renderOcrCanvas(); });
+      document.querySelectorAll("[data-ocr-flt]").forEach(b => b.onclick = () => {
+        ocrFilter = b.dataset.ocrFlt;
+        document.querySelectorAll("[data-ocr-flt]").forEach(x => x.classList.toggle("on", x === b));
+        if (ocrSourceImg) renderOcrCanvas();
+      });
+      document.getElementById("ocr-attach-btn")?.addEventListener("click", () => attachCurrentDocToRecord());
+      document.getElementById("ocr-run-tess-btn")?.addEventListener("click", runFreeTesseractOcr);
+      document.getElementById("ocr-run-ai-btn")?.addEventListener("click", runGeminiVisionOcr);
+      document.getElementById("ocr-save-key-btn")?.addEventListener("click", () => {
+        const k = document.getElementById("ocr-gemini-key")?.value.trim() || "";
+        if (!k) { showToast("API Key खाली है"); return; }
+        try { localStorage.setItem(OCR_GEMINI_KEY_LS, k); showToast("✓ Gemini API Key इस फ़ोन में सुरक्षित सेव हुई"); } catch {}
+      });
+      document.getElementById("ocr-clr-key-btn")?.addEventListener("click", () => {
+        try { localStorage.removeItem(OCR_GEMINI_KEY_LS); } catch {}
+        if (keyInp) keyInp.value = "";
+        showToast("API Key हटा दी गई");
+      });
+      document.getElementById("ocr-to-eng-btn")?.addEventListener("click", () => {
+        const el = document.getElementById("insp-ocr-out");
+        if (!el || !el.value.trim()) { showToast("पहले टेक्स्ट लिखें या OCR करें"); return; }
+        el.value = translateHiToEnRailway(el.value);
+        showToast("✨ Hindi/Hinglish → आधिकारिक English फ़ॉर्मेट हुआ");
+      });
+      document.getElementById("ocr-add-def-btn")?.addEventListener("click", () => {
+        parseLinesToDefects(document.getElementById("insp-ocr-out")?.value || "");
+      });
+      document.getElementById("ocr-add-rem-btn")?.addEventListener("click", () => {
+        const txt = translateHiToEnRailway(document.getElementById("insp-ocr-out")?.value || "");
+        if (!txt) { showToast("पहले टेक्स्ट स्कैन या लिखें"); return; }
+        const rem = document.getElementById("insp-remarks");
+        if (rem) rem.value = (rem.value.trim() ? rem.value.trim() + "\n" : "") + txt;
+        showToast("📝 Remarks में जुड़ गया!");
+      });
+      document.getElementById("ocr-to-diary-btn")?.addEventListener("click", () => {
+        const txt = translateHiToEnRailway(document.getElementById("insp-ocr-out")?.value || "");
+        if (!txt) { showToast("पहले टेक्स्ट स्कैन या लिखें"); return; }
+        const dn = document.getElementById("diary-notes");
+        if (dn) dn.value = (dn.value.trim() ? dn.value.trim() + "\n" : "") + txt;
+        if (typeof inspSwitchSub === "function") inspSwitchSub("diary");
+        showToast("📒 नोट डेली डायरी में भेजा गया!");
+      });
+
+      // Render 1-click quick defect chips
+      const qc = document.getElementById("insp-qchip-bar");
+      if (qc) {
+        qc.innerHTML = INSP_QUICK_DEFECTS.map(([lbl], i) => `<button type="button" class="te-qchip" data-qc="${i}">+ ${escHtml(lbl)}</button>`).join("");
+        qc.querySelectorAll("[data-qc]").forEach(b => {
+          b.onclick = () => {
+            const [, note, prio] = INSP_QUICK_DEFECTS[parseInt(b.dataset.qc, 10)];
+            inspDefects.push({ km: document.getElementById("insp-km-from")?.value.trim() || "", note, prio, owner: "JE/P.Way", due: todayIso(), status: "Open" });
+            renderInspDefectRows();
+            showToast(`+ ${note.slice(0, 28)}... जोड़ा गया`);
+          };
+        });
+      }
+      renderInspDocsStrip();
+    }
+
     initInspectionRegister();
+    initInspOcrScanner();
 
     window.__PF1_APP__ = {
       buildProformaPDF,
